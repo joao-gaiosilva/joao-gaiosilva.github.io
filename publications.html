@@ -11,16 +11,15 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">João Gaio e Silva</a>
       <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html#explore-data">Explore Data</a>
+        <a href="index.html">About</a>
+        <a href="data.html">Explore Data</a>
         <a href="apps/populistpedia/index.html">PopulistPedia</a>
         <a href="publications.html" class="active">Publications</a>
-        <a href="pdfs/cv.pdf" target="_blank">CV</a>
+        <a href="cv.html">CV</a>
         <a href="#contact" class="nav-contact">Contact</a>
       </nav>
     </div>
@@ -33,14 +32,16 @@
           <h1 class="section-title">Publications</h1>
           <p class="section-subtitle">Journal articles, book chapters, and encyclopedia entries.</p>
         </div>
+        <div class="view-toggle" role="group" aria-label="Group publications">
+          <button class="view-btn active" id="btnByType">By Type</button>
+          <button class="view-btn" id="btnByYear">By Year</button>
+        </div>
       </div>
 
-      <!-- Automatically filled from publications.js -->
       <div id="all-publications"></div>
     </section>
   </main>
 
-  <!-- Contact Footer -->
   <footer id="contact">
     <div>© 2026 João Gaio e Silva</div>
     <div class="contact-links">
@@ -53,7 +54,22 @@
 
   <script src="publications.js"></script>
   <script>
-    renderAllPublications("all-publications");
+    const btnByType = document.getElementById("btnByType");
+    const btnByYear = document.getElementById("btnByYear");
+
+    renderPublicationsByType("all-publications");
+
+    btnByType.addEventListener("click", () => {
+      btnByType.classList.add("active");
+      btnByYear.classList.remove("active");
+      renderPublicationsByType("all-publications");
+    });
+
+    btnByYear.addEventListener("click", () => {
+      btnByYear.classList.add("active");
+      btnByType.classList.remove("active");
+      renderPublicationsByYear("all-publications");
+    });
   </script>
 
 </body>
