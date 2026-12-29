@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications — João Gaio e Silva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">João Gaio e Silva</a>
+      <nav>
+        <a href="index.html#about">About</a>
+        <a href="index.html#explore-data">Explore Data</a>
+        <a href="apps/populistpedia/index.html">PopulistPedia</a>
+        <a href="publications.html" class="active">Publications</a>
+        <a href="pdfs/cv.pdf" target="_blank">CV</a>
+        <a href="#contact" class="nav-contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Publications</h1>
+          <p class="section-subtitle">Journal articles, book chapters, and encyclopedia entries.</p>
+        </div>
+      </div>
+
+      <!-- Automatically filled from publications.js -->
+      <div id="all-publications"></div>
+    </section>
+  </main>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <div>© 2026 João Gaio e Silva</div>
+    <div class="contact-links">
+      <a href="mailto:jpsilva@fcsh.unl.pt">jpsilva@fcsh.unl.pt</a>
+      <a href="#" target="_blank">ORCID</a>
+      <a href="#" target="_blank">Google Scholar</a>
+      <a href="#" target="_blank">Ciência Vitae</a>
+    </div>
+  </footer>
+
+  <script src="publications.js"></script>
+  <script>
+    renderAllPublications("all-publications");
+  </script>
+
+</body>
+</html>
