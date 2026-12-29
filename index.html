@@ -7,488 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #0e1010;
-      --surface: #141717;
-      --surface-hover: #1a1e1e;
-      --border: rgba(236, 234, 228, 0.11);
-      --border-strong: rgba(236, 234, 228, 0.24);
-      --text: #eceae4;
-      --text-muted: #989b99;
-      --text-faint: #6b6e6c;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(14, 16, 16, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 1.1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      text-decoration: none;
-      color: var(--text);
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.6rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      font-size: 0.84rem;
-      letter-spacing: 0.01em;
-      text-decoration: none;
-      color: var(--text-muted);
-      transition: color 0.18s ease;
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    nav a.nav-contact {
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 0.35rem 0.85rem;
-      border-radius: 4px;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    nav a.nav-contact:hover {
-      background: var(--surface-hover);
-      border-color: var(--text);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    section {
-      padding: 4.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    /* Opening Box (About + Intro) */
-    .hero {
-      padding: 4.5rem 0 4rem;
-    }
-
-    .intro-box {
-      max-width: 760px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2.5rem 2.75rem;
-    }
-
-    .kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .intro-box h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-
-    .intro-box p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.75;
-      margin-bottom: 1.75rem;
-    }
-
-    .intro-box em {
-      color: var(--text);
-      font-style: italic;
-    }
-
-    .intro-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.84rem;
-      color: var(--text);
-      text-decoration: none;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--text);
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-      font-weight: 500;
-    }
-
-    .btn-primary:hover {
-      background: #ffffff;
-      border-color: #ffffff;
-    }
-
-    /* Section Headings */
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.65rem, 2.8vw, 2.1rem);
-      font-weight: 400;
-      letter-spacing: -0.015em;
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-top: 0.25rem;
-    }
-
-    /* Explore Data Carousel */
-    .carousel-controls {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .carousel-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--text);
-      font-size: 1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .carousel-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--text);
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 1.5rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding-bottom: 0.75rem;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-strong) transparent;
-    }
-
-    .carousel-track::-webkit-scrollbar {
-      height: 5px;
-    }
-
-    .carousel-track::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 999px;
-    }
-
-    .study-card {
-      flex: 0 0 calc(50% - 0.75rem);
-      min-width: 300px;
-      scroll-snap-align: start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease;
-    }
-
-    .study-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .card-visual {
-      height: 210px;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 1.1rem;
-      background-size: cover;
-      background-position: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Muted editorial placeholders — replace with screenshots of your apps later */
-    .visual-1 { background: #192120; }
-    .visual-2 { background: #181e26; }
-    .visual-3 { background: #211c1b; }
-
-    .card-tag {
-      background: rgba(14, 16, 16, 0.82);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 0.73rem;
-      letter-spacing: 0.03em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 4px;
-    }
-
-    .card-body {
-      padding: 1.35rem 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-grow: 1;
-    }
-
-    .card-info h3 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 400;
-      margin-bottom: 0.2rem;
-    }
-
-    .card-info p {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .explore-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: var(--text);
-      color: var(--bg);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: background 0.18s ease;
-    }
-
-    .explore-link:hover {
-      background: #ffffff;
-    }
-
-    /* Publications (Editorial Academic List) */
-    .pub-group-title {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 2.5rem;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pub-group-title:first-of-type {
-      margin-top: 0;
-    }
-
-    .pub-list {
-      list-style: none;
-    }
-
-    .pub-item {
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 1.25rem;
-      align-items: baseline;
-      padding: 1.45rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pub-item:last-child {
-      border-bottom: none;
-    }
-
-    .pub-year {
-      font-size: 0.84rem;
-      color: var(--text-faint);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pub-item > div {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .pub-title {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .pub-title a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.18s ease;
-    }
-
-    .pub-title a:hover {
-      border-bottom-color: var(--text-muted);
-    }
-
-    .pub-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .pub-dot {
-      margin: 0 0.45rem;
-      color: var(--text-faint);
-    }
-
-    .pub-keywords {
-      font-size: 0.78rem;
-      color: var(--text-faint);
-      line-height: 1.4;
-      letter-spacing: 0.01em;
-    }
-
-    /* Footer / Contact */
-    footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2.75rem 1.5rem 3.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--text-faint);
-      font-size: 0.85rem;
-    }
-
-    .contact-links {
-      display: flex;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .contact-links a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 768px) {
-      .intro-box {
-        padding: 1.75rem 1.5rem;
-      }
-      .study-card {
-        flex: 0 0 88%;
-      }
-      .card-body {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .pub-item {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#about" class="brand">João Gaio e Silva</a>
+      <a href="index.html" class="brand">João Gaio e Silva</a>
       <nav>
-        <a href="#about">About</a>
-        <a href="#explore-data">Explore Data</a>
+        <a href="index.html" class="active">About</a>
+        <a href="data.html">Explore Data</a>
         <a href="apps/populistpedia/index.html">PopulistPedia</a>
-        <a href="#publications">Publications</a>
-        <a href="pdfs/cv.pdf" target="_blank">CV</a>
+        <a href="publications.html">Publications</a>
+        <a href="cv.html">CV</a>
         <a href="#contact" class="nav-contact">Contact</a>
       </nav>
     </div>
@@ -506,8 +37,8 @@
         </p>
         <div class="intro-links">
           <a href="#explore-data" class="btn btn-primary">Explore Data ↓</a>
-          <a href="#publications" class="btn">Publications</a>
-          <a href="pdfs/cv.pdf" target="_blank" class="btn">CV (PDF)</a>
+          <a href="publications.html" class="btn">Publications</a>
+          <a href="cv.html" class="btn">CV</a>
         </div>
       </div>
     </section>
@@ -527,7 +58,6 @@
 
       <div class="carousel-track" id="carouselTrack">
 
-        <!-- Card 1: PopulistPedia -->
         <article class="study-card">
           <div class="card-visual visual-1">
             <span class="card-tag">Interactive FAQ</span>
@@ -541,7 +71,6 @@
           </div>
         </article>
 
-        <!-- Card 2 -->
         <article class="study-card">
           <div class="card-visual visual-2">
             <span class="card-tag">Dataset</span>
@@ -551,11 +80,10 @@
               <h3>Data App Two</h3>
               <p>Short description of your second interactive data exploration tool.</p>
             </div>
-            <a href="apps/app-two/index.html" class="explore-link">Explore →</a>
+            <a href="data.html" class="explore-link">Explore →</a>
           </div>
         </article>
 
-        <!-- Card 3 -->
         <article class="study-card">
           <div class="card-visual visual-3">
             <span class="card-tag">Dataset</span>
@@ -565,153 +93,34 @@
               <h3>Data App Three</h3>
               <p>Short description of your third interactive data exploration tool.</p>
             </div>
-            <a href="apps/app-three/index.html" class="explore-link">Explore →</a>
+            <a href="data.html" class="explore-link">Explore →</a>
           </div>
         </article>
 
       </div>
+
+      <div class="see-more-wrap">
+        <a href="data.html" class="btn">View all data projects →</a>
+      </div>
     </section>
 
-    <!-- Publications Section -->
+    <!-- Top 5 Recent Publications -->
     <section id="publications">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Publications</h2>
+          <h2 class="section-title">Recent Publications</h2>
         </div>
       </div>
 
-      <h3 class="pub-group-title">Journal Articles</h3>
-      <ul class="pub-list">
-        <li class="pub-item">
-          <span class="pub-year">2026</span>
-          <div>
-            <div class="pub-title">Democracy On the Ballot: Populist Parties and the Politics of Referendums on Democracy Reforms</div>
-            <div class="pub-meta">João Gaio e Silva <span class="pub-dot">·</span> Politics</div>
-            <div class="pub-keywords">Keywords: populism, referendums, democratic reforms</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2025</span>
-          <div>
-            <div class="pub-title">The Beliefs of Young Parliamentary Candidates on Democracy and the Moderation Role of Populism</div>
-            <div class="pub-meta">Marco Lisi and João Gaio e Silva <span class="pub-dot">·</span> Political Research Exchange</div>
-            <div class="pub-keywords">Keywords: youth representation, parliamentary candidates, populism</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2024</span>
-          <div>
-            <div class="pub-title">Populism and Democratic Attitudes: Comparing Populist and Non-populist Candidates' Views on Democracy and its Alternatives</div>
-            <div class="pub-meta">João Gaio e Silva and Marco Lisi <span class="pub-dot">·</span> Party Politics</div>
-            <div class="pub-keywords">Keywords: democratic attitudes, political elites, populism</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2024</span>
-          <div>
-            <div class="pub-title">Populist Parties and Democracy Reforms: A Quest for Transforming Representative Democracies?</div>
-            <div class="pub-meta">João Gaio e Silva <span class="pub-dot">·</span> Acta Politica</div>
-            <div class="pub-keywords">Keywords: populist parties, institutional reform, representative democracy</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2024</span>
-          <div>
-            <div class="pub-title">Empowering the People: The Evolution and Impact of Portugal's Citizens Legislative Initiatives in a Comparative Perspective</div>
-            <div class="pub-meta">Sofia Serra-Silva and João Gaio e Silva <span class="pub-dot">·</span> Parliamentary Affairs</div>
-            <div class="pub-keywords">Keywords: citizens' initiatives, direct democracy, Portugal</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2024</span>
-          <div>
-            <div class="pub-title">Calling a Spade a Spade: The Concept of Populism in the Portuguese Press (2012–2021)</div>
-            <div class="pub-meta">João Gaio e Silva and André Marinha <span class="pub-dot">·</span> Análise Social</div>
-            <div class="pub-keywords">Keywords: populism, media analysis, Portuguese press</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2023</span>
-          <div>
-            <div class="pub-title">Campaigns without Civil Society? The Involvement of Organized Interests in Electoral Politics</div>
-            <div class="pub-meta">Marco Lisi and João Gaio e Silva <span class="pub-dot">·</span> Journal of Civil Society</div>
-            <div class="pub-keywords">Keywords: interest groups, electoral campaigns, civil society</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2022</span>
-          <div>
-            <div class="pub-title">A Emergência de Novos Partidos Em Portugal: A Década de 2010</div>
-            <div class="pub-meta">João Gaio e Silva <span class="pub-dot">·</span> Relações Internacionais</div>
-            <div class="pub-keywords">Keywords: new parties, party system, Portugal</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2020</span>
-          <div>
-            <div class="pub-title">Saving Representative Democracies? Institutional Reforms and Populist Agenda</div>
-            <div class="pub-meta">Marco Lisi and João Gaio e Silva <span class="pub-dot">·</span> Relações Internacionais</div>
-            <div class="pub-keywords">Keywords: institutional reforms, populism, representation</div>
-          </div>
-        </li>
-      </ul>
+      <div id="recent-publications"></div>
 
-      <h3 class="pub-group-title">Book Chapters & Encyclopedia Entries</h3>
-      <ul class="pub-list">
-        <li class="pub-item">
-          <span class="pub-year">2026</span>
-          <div>
-            <div class="pub-title">Political Attitudes</div>
-            <div class="pub-meta">José Santana Pereira and João Gaio e Silva <span class="pub-dot">·</span> IPSA Companion to Political Science</div>
-            <div class="pub-keywords">Keywords: political attitudes, public opinion</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2026</span>
-          <div>
-            <div class="pub-title">Youth Representation in South Africa: From University Walls to Parliamentary Halls</div>
-            <div class="pub-meta">André Marinha, João G. Conduto, and João Gaio e Silva <span class="pub-dot">·</span> Youth Political Representation: A Global Perspective</div>
-            <div class="pub-keywords">Keywords: youth representation, South Africa, parliament</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2023</span>
-          <div>
-            <div class="pub-title">Portuguese Interest Groups and the European Union</div>
-            <div class="pub-meta">Marco Lisi and João Gaio e Silva <span class="pub-dot">·</span> Interest Groups and Political Representation in Portugal and Beyond</div>
-            <div class="pub-keywords">Keywords: interest groups, European Union, Portugal</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2023</span>
-          <div>
-            <div class="pub-title">Interest Groups in the Media</div>
-            <div class="pub-meta">João Loureiro and João Gaio e Silva <span class="pub-dot">·</span> Interest Groups and Political Representation in Portugal and Beyond</div>
-            <div class="pub-keywords">Keywords: interest groups, media coverage</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2022</span>
-          <div>
-            <div class="pub-title">A Ação Dos Grupos de Interesse No Processo Legislativo: Estudos de Caso</div>
-            <div class="pub-meta">Pedro Nunes, João Gaio e Silva, and Marco Lisi <span class="pub-dot">·</span> Os Grupos de Interesse No Sistema Político Português</div>
-            <div class="pub-keywords">Keywords: interest groups, legislative process, case studies</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <span class="pub-year">2022</span>
-          <div>
-            <div class="pub-title">Os Grupos de Interesse Na Imprensa Portuguesa (1990–2019)</div>
-            <div class="pub-meta">João Gaio e Silva and João Loureiro <span class="pub-dot">·</span> Os Grupos de Interesse No Sistema Político Português</div>
-            <div class="pub-keywords">Keywords: interest groups, Portuguese press</div>
-          </div>
-        </li>
-      </ul>
+      <div class="see-more-wrap">
+        <a href="publications.html" class="btn">See all publications →</a>
+      </div>
     </section>
 
   </main>
 
-  <!-- Contact Footer -->
   <footer id="contact">
     <div>© 2026 João Gaio e Silva</div>
     <div class="contact-links">
@@ -722,8 +131,11 @@
     </div>
   </footer>
 
-  <!-- Carousel JavaScript -->
+  <script src="publications.js"></script>
   <script>
+    // Shows the 5 most recent publications (mixing articles and book chapters)
+    renderRecentPublications("recent-publications", 5);
+
     const track = document.getElementById('carouselTrack');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
