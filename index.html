@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>João Gaio E Silva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080d0b;
+      --surface: #0f1614;
+      --surface-elevated: #141d1a;
+      --border: rgba(52, 211, 153, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f3f6f4;
+      --text-muted: #94a39d;
+      --accent: #34d399;
+      --accent-dim: rgba(52, 211, 153, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(circle at 75% 15%, rgba(52, 211, 153, 0.07), transparent 40%),
+                        radial-gradient(circle at 15% 60%, rgba(52, 211, 153, 0.04), transparent 45%);
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a.nav-cta {
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--accent-dim);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a.nav-cta:hover {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Hero Card (Image 1 inspiration) */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .hero-card {
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 58ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      border-color: var(--border);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Carousel (Image 2 inspiration) */
+    .carousel-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .carousel-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .carousel-track::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .study-card {
+      flex: 0 0 calc(50% - 0.75rem);
+      min-width: 310px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .study-card:hover {
+      border-color: var(--border);
+      transform: translateY(-3px);
+    }
+
+    .card-visual {
+      height: 230px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Placeholder gradients — later replace with screenshots of your apps */
+    .visual-1 {
+      background: linear-gradient(135deg, #102a25 0%, #1c4e43 50%, #0d1f1c 100%);
+    }
+    .visual-2 {
+      background: linear-gradient(135deg, #0b192c 0%, #1d3557 50%, #0c1420 100%);
+    }
+    .visual-3 {
+      background: linear-gradient(135deg, #24182e 0%, #432856 50%, #120d17 100%);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0b1512;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-grow: 1;
+    }
+
+    .card-info h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-info p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .explore-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f3f6f4;
+      color: #080d0b;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .explore-pill:hover {
+      background: var(--accent);
+      transform: translateX(2px);
+    }
+
+    /* PopulistPedia Spotlight */
+    .spotlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-box p {
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin-top: 0.5rem;
+    }
+
+    /* Publications List */
+    .pub-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pub-item {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pub-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .pub-title {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .pub-venue {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 0.2rem;
+    }
+
+    /* About & Contact */
+    .about-text {
+      max-width: 68ch;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .hero-card {
+        padding: 1.75rem;
+      }
+      .study-card {
+        flex: 0 0 88%;
+      }
+      .card-body {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="status-dot"></span>
+        João Gaio E Silva
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#explore-data">Explore Data</a>
+        <a href="#populistpedia">PopulistPedia</a>
+        <!-- We will upload your CV PDF into a /pdfs folder in Step 3 -->
+        <a href="pdfs/cv.pdf" target="_blank">CV</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          Research • Interactive Data
+        </div>
+        <h1>João Gaio E Silva</h1>
+        <p>
+          Welcome to my personal space. Here I share my research, publications, and interactive tools built to explore data and academic literature.
+        </p>
+        <div class="pill-group">
+          <a href="#explore-data" class="btn-ghost btn-accent">Explore Data ↓</a>
+          <a href="#populistpedia" class="btn-ghost">PopulistPedia →</a>
+          <a href="#publications" class="btn-ghost">Publications</a>
+          <a href="pdfs/cv.pdf" target="_blank" class="btn-ghost">CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Data Carousel -->
+    <section id="explore-data">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Explore Data</h2>
+          <p class="section-subtitle">Interactive HTML apps built around my datasets and studies.</p>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn" aria-label="Previous card">←</button>
+          <button class="carousel-btn" id="nextBtn" aria-label="Next card">→</button>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- Card 1 -->
+        <article class="study-card">
+          <div class="card-visual visual-1">
+            <span class="card-badge">01 • Interactive App</span>
+          </div>
+          <div class="card-body">
+            <div class="card-info">
+              <h3>Data App One</h3>
+              <p>Short description of your first interactive data exploration tool.</p>
+            </div>
+            <!-- Later, point this href to apps/app-one/index.html -->
+            <a href="apps/app-one/index.html" class="explore-pill">Explore →</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="study-card">
+          <div class="card-visual visual-2">
+            <span class="card-badge">02 • Interactive App</span>
+          </div>
+          <div class="card-body">
+            <div class="card-info">
+              <h3>Data App Two</h3>
+              <p>Short description of your second dataset visualization or dashboard.</p>
+            </div>
+            <a href="apps/app-two/index.html" class="explore-pill">Explore →</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="study-card">
+          <div class="card-visual visual-3">
+            <span class="card-badge">03 • FAQ App</span>
+          </div>
+          <div class="card-body">
+            <div class="card-info">
+              <h3>PopulistPedia</h3>
+              <p>Interactive FAQ built from the academic papers I have read.</p>
+            </div>
+            <a href="apps/populistpedia/index.html" class="explore-pill">Explore →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PopulistPedia Section -->
+    <section id="populistpedia">
+      <div class="spotlight-box">
+        <div>
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            Featured App
+          </div>
+          <h2 class="section-title">PopulistPedia</h2>
+          <p>
+            An interactive FAQ application synthesizing key concepts, findings, and debates from the papers I've read on populism.
+          </p>
+        </div>
+        <a href="apps/populistpedia/index.html" class="explore-pill">Open PopulistPedia →</a>
+      </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Publications</h2>
+          <p class="section-subtitle">Selected papers, working drafts, and reports.</p>
+        </div>
+      </div>
+
+      <ul class="pub-list">
+        <li class="pub-item">
+          <div>
+            <div class="pub-meta">2026 • WORKING PAPER</div>
+            <div class="pub-title">Your Paper Title Goes Here</div>
+            <div class="pub-venue">Journal or Institution Name</div>
+          </div>
+          <a href="pdfs/paper-1.pdf" target="_blank" class="btn-ghost">PDF →</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-header">
+        <h2 class="section-title">About</h2>
+      </div>
+      <p class="about-text">
+        Replace this paragraph with a brief bio about your background, research interests, and what drives your work. You can add as many paragraphs as you like.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <div>© 2026 João Gaio E Silva</div>
+    <div class="contact-links">
+      <a href="mailto:your.email@example.com">Email</a>
+      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+      <a href="#" target="_blank">Google Scholar</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!-- Carousel JavaScript -->
+  <script>
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function getScrollAmount() {
+      const card = track.querySelector('.study-card');
+      return card ? card.offsetWidth + 24 : 360;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
