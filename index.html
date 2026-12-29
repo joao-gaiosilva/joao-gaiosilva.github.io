@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>João Gaio E Silva</title>
+  <title>João Gaio e Silva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #080d0b;
-      --surface: #0f1614;
-      --surface-elevated: #141d1a;
-      --border: rgba(52, 211, 153, 0.14);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text: #f3f6f4;
-      --text-muted: #94a39d;
-      --accent: #34d399;
-      --accent-dim: rgba(52, 211, 153, 0.12);
+      --bg: #0e1010;
+      --surface: #141717;
+      --surface-hover: #1a1e1e;
+      --border: rgba(236, 234, 228, 0.11);
+      --border-strong: rgba(236, 234, 228, 0.24);
+      --text: #eceae4;
+      --text-muted: #989b99;
+      --text-faint: #6b6e6c;
     }
 
     * {
@@ -35,10 +34,9 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      font-size: 15px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(circle at 75% 15%, rgba(52, 211, 153, 0.07), transparent 40%),
-                        radial-gradient(circle at 15% 60%, rgba(52, 211, 153, 0.04), transparent 45%);
     }
 
     /* Navigation */
@@ -46,15 +44,15 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 13, 11, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(14, 16, 16, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 1.1rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -63,151 +61,142 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.98rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
       letter-spacing: -0.01em;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      display: inline-block;
-      flex-shrink: 0;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 1.6rem;
       flex-wrap: wrap;
     }
 
     nav a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
       text-decoration: none;
       color: var(--text-muted);
-      transition: color 0.2s ease;
+      transition: color 0.18s ease;
     }
 
     nav a:hover {
       color: var(--text);
     }
 
-    nav a.nav-cta {
-      color: var(--accent);
-      border: 1px solid var(--border);
-      background: var(--accent-dim);
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      transition: background 0.2s ease, border-color 0.2s ease;
+    nav a.nav-contact {
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 0.35rem 0.85rem;
+      border-radius: 4px;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
-    nav a.nav-cta:hover {
-      background: rgba(52, 211, 153, 0.2);
-      border-color: var(--accent);
+    nav a.nav-contact:hover {
+      background: var(--surface-hover);
+      border-color: var(--text);
     }
 
-    /* Main Layout */
+    /* Main Container */
     main {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
     section {
-      padding: 4.5rem 0;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 4.25rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
     section:last-of-type {
       border-bottom: none;
     }
 
-    /* Hero Card (Image 1 inspiration) */
+    /* Opening Box (About + Intro) */
     .hero {
-      padding: 5.5rem 0 4.5rem;
+      padding: 4.5rem 0 4rem;
     }
 
-    .hero-card {
-      max-width: 720px;
+    .intro-box {
+      max-width: 760px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 8px;
+      padding: 2.5rem 2.75rem;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
       color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 58ch;
-      margin-bottom: 1.8rem;
+      margin-bottom: 0.85rem;
     }
 
-    .pill-group {
+    .intro-box h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .intro-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 1.75rem;
+    }
+
+    .intro-box em {
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .intro-links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    .btn-ghost {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      gap: 0.4rem;
+      font-size: 0.84rem;
       color: var(--text);
       text-decoration: none;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-elevated);
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--text);
     }
 
-    .btn-accent {
-      border-color: var(--border);
-      background: var(--accent-dim);
-      color: var(--accent);
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 500;
     }
 
-    /* Section Headers */
+    .btn-primary:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    /* Section Headings */
     .section-header {
       display: flex;
       align-items: flex-end;
@@ -219,40 +208,40 @@
 
     .section-title {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
     }
 
     .section-subtitle {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 0.35rem;
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
     }
 
-    /* Carousel (Image 2 inspiration) */
+    /* Explore Data Carousel */
     .carousel-controls {
       display: flex;
       gap: 0.5rem;
     }
 
     .carousel-btn {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      background: transparent;
       color: var(--text);
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
     .carousel-btn:hover {
-      border-color: var(--accent);
-      background: var(--surface-elevated);
+      background: var(--surface-hover);
+      border-color: var(--text);
     }
 
     .carousel-track {
@@ -261,73 +250,65 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding-bottom: 1rem;
+      padding-bottom: 0.75rem;
       scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
+      scrollbar-color: var(--border-strong) transparent;
     }
 
     .carousel-track::-webkit-scrollbar {
-      height: 6px;
+      height: 5px;
     }
 
     .carousel-track::-webkit-scrollbar-thumb {
-      background: var(--border);
+      background: var(--border-strong);
       border-radius: 999px;
     }
 
     .study-card {
       flex: 0 0 calc(50% - 0.75rem);
-      min-width: 310px;
+      min-width: 300px;
       scroll-snap-align: start;
       background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      transition: border-color 0.2s ease;
     }
 
     .study-card:hover {
-      border-color: var(--border);
-      transform: translateY(-3px);
+      border-color: var(--border-strong);
     }
 
     .card-visual {
-      height: 230px;
+      height: 210px;
       position: relative;
       display: flex;
       align-items: flex-end;
-      padding: 1.25rem;
+      padding: 1.1rem;
       background-size: cover;
       background-position: center;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Placeholder gradients — later replace with screenshots of your apps */
-    .visual-1 {
-      background: linear-gradient(135deg, #102a25 0%, #1c4e43 50%, #0d1f1c 100%);
-    }
-    .visual-2 {
-      background: linear-gradient(135deg, #0b192c 0%, #1d3557 50%, #0c1420 100%);
-    }
-    .visual-3 {
-      background: linear-gradient(135deg, #24182e 0%, #432856 50%, #120d17 100%);
-    }
+    /* Muted editorial placeholders — replace with screenshots of your apps later */
+    .visual-1 { background: #192120; }
+    .visual-2 { background: #181e26; }
+    .visual-3 { background: #211c1b; }
 
-    .card-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0b1512;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
+    .card-tag {
+      background: rgba(14, 16, 16, 0.82);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.73rem;
+      letter-spacing: 0.03em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
     }
 
     .card-body {
-      padding: 1.4rem 1.5rem;
+      padding: 1.35rem 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -337,133 +318,139 @@
 
     .card-info h3 {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 500;
-      margin-bottom: 0.25rem;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.2rem;
     }
 
     .card-info p {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
     }
 
-    .explore-pill {
+    .explore-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: #f3f6f4;
-      color: #080d0b;
+      gap: 0.35rem;
+      background: var(--text);
+      color: var(--bg);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.65rem 1.15rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
       border-radius: 999px;
       white-space: nowrap;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.18s ease;
     }
 
-    .explore-pill:hover {
-      background: var(--accent);
-      transform: translateX(2px);
+    .explore-link:hover {
+      background: #ffffff;
     }
 
-    /* PopulistPedia Spotlight */
-    .spotlight-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem 2.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .spotlight-box p {
+    /* Publications (Editorial Academic List) */
+    .pub-group-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      max-width: 60ch;
-      margin-top: 0.5rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Publications List */
+    .pub-group-title:first-of-type {
+      margin-top: 0;
+    }
+
     .pub-list {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
     }
 
     .pub-item {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 1.25rem;
+      align-items: baseline;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .pub-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
+    .pub-item:last-child {
+      border-bottom: none;
     }
 
-    .pub-title {
+    .pub-year {
+      font-size: 0.84rem;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pub-citation {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .pub-citation strong {
+      color: var(--text);
       font-weight: 500;
-      font-size: 1rem;
     }
 
-    .pub-venue {
+    .pub-citation em {
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .pub-pdf {
+      font-size: 0.8rem;
       color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-top: 0.2rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
 
-    /* About & Contact */
-    .about-text {
-      max-width: 68ch;
-      color: var(--text-muted);
-      font-size: 1.02rem;
+    .pub-pdf:hover {
+      color: var(--text);
+      border-color: var(--text);
     }
 
+    /* Footer / Contact */
     footer {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 2.75rem 1.5rem 3.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      color: var(--text-faint);
+      font-size: 0.85rem;
     }
 
     .contact-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 1.4rem;
       flex-wrap: wrap;
     }
 
     .contact-links a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
       color: var(--text-muted);
       text-decoration: none;
+      transition: color 0.18s ease;
     }
 
     .contact-links a:hover {
-      color: var(--accent);
+      color: var(--text);
     }
 
     @media (max-width: 768px) {
-      .hero-card {
-        padding: 1.75rem;
+      .intro-box {
+        padding: 1.75rem 1.5rem;
       }
       .study-card {
         flex: 0 0 88%;
@@ -471,6 +458,10 @@
       .card-body {
         flex-direction: column;
         align-items: flex-start;
+      }
+      .pub-item {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
       }
     }
   </style>
@@ -480,40 +471,32 @@
   <!-- Top Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">
-        <span class="status-dot"></span>
-        João Gaio E Silva
-      </a>
+      <a href="#about" class="brand">João Gaio e Silva</a>
       <nav>
         <a href="#about">About</a>
-        <a href="#publications">Publications</a>
         <a href="#explore-data">Explore Data</a>
-        <a href="#populistpedia">PopulistPedia</a>
-        <!-- We will upload your CV PDF into a /pdfs folder in Step 3 -->
+        <a href="apps/populistpedia/index.html">PopulistPedia</a>
+        <a href="#publications">Publications</a>
         <a href="pdfs/cv.pdf" target="_blank">CV</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a href="#contact" class="nav-contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-card">
-        <div class="eyebrow">
-          <span class="status-dot"></span>
-          Research • Interactive Data
-        </div>
-        <h1>João Gaio E Silva</h1>
+    <!-- Opening Box (About) -->
+    <section id="about" class="hero">
+      <div class="intro-box">
+        <div class="kicker">Political Science · Research Management · Science Communication</div>
+        <h1>João Gaio e Silva</h1>
         <p>
-          Welcome to my personal space. Here I share my research, publications, and interactive tools built to explore data and academic literature.
+          João Gaio e Silva is a Ph.D. Candidate in Political Science at NOVA University of Lisbon and a Researcher at the Portuguese Institute of International Relations (IPRI-NOVA). His research interests include populism, political representation, and political parties. His work has been published in <em>Party Politics</em>, <em>Parliamentary Affairs</em> and <em>Political Research Exchange</em>, among other journals.
         </p>
-        <div class="pill-group">
-          <a href="#explore-data" class="btn-ghost btn-accent">Explore Data ↓</a>
-          <a href="#populistpedia" class="btn-ghost">PopulistPedia →</a>
-          <a href="#publications" class="btn-ghost">Publications</a>
-          <a href="pdfs/cv.pdf" target="_blank" class="btn-ghost">CV</a>
+        <div class="intro-links">
+          <a href="#explore-data" class="btn btn-primary">Explore Data ↓</a>
+          <a href="#publications" class="btn">Publications</a>
+          <a href="pdfs/cv.pdf" target="_blank" class="btn">CV (PDF)</a>
         </div>
       </div>
     </section>
@@ -523,7 +506,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">Explore Data</h2>
-          <p class="section-subtitle">Interactive HTML apps built around my datasets and studies.</p>
+          <p class="section-subtitle">Interactive HTML tools built around my datasets and literature.</p>
         </div>
         <div class="carousel-controls">
           <button class="carousel-btn" id="prevBtn" aria-label="Previous card">←</button>
@@ -533,66 +516,48 @@
 
       <div class="carousel-track" id="carouselTrack">
 
-        <!-- Card 1 -->
+        <!-- Card 1: PopulistPedia -->
         <article class="study-card">
           <div class="card-visual visual-1">
-            <span class="card-badge">01 • Interactive App</span>
+            <span class="card-tag">Interactive FAQ</span>
           </div>
           <div class="card-body">
             <div class="card-info">
-              <h3>Data App One</h3>
-              <p>Short description of your first interactive data exploration tool.</p>
+              <h3>PopulistPedia</h3>
+              <p>An interactive FAQ built from the academic papers I have read on populism.</p>
             </div>
-            <!-- Later, point this href to apps/app-one/index.html -->
-            <a href="apps/app-one/index.html" class="explore-pill">Explore →</a>
+            <a href="apps/populistpedia/index.html" class="explore-link">Explore →</a>
           </div>
         </article>
 
         <!-- Card 2 -->
         <article class="study-card">
           <div class="card-visual visual-2">
-            <span class="card-badge">02 • Interactive App</span>
+            <span class="card-tag">Dataset</span>
           </div>
           <div class="card-body">
             <div class="card-info">
               <h3>Data App Two</h3>
-              <p>Short description of your second dataset visualization or dashboard.</p>
+              <p>Short description of your second interactive data exploration tool.</p>
             </div>
-            <a href="apps/app-two/index.html" class="explore-pill">Explore →</a>
+            <a href="apps/app-two/index.html" class="explore-link">Explore →</a>
           </div>
         </article>
 
         <!-- Card 3 -->
         <article class="study-card">
           <div class="card-visual visual-3">
-            <span class="card-badge">03 • FAQ App</span>
+            <span class="card-tag">Dataset</span>
           </div>
           <div class="card-body">
             <div class="card-info">
-              <h3>PopulistPedia</h3>
-              <p>Interactive FAQ built from the academic papers I have read.</p>
+              <h3>Data App Three</h3>
+              <p>Short description of your third interactive data exploration tool.</p>
             </div>
-            <a href="apps/populistpedia/index.html" class="explore-pill">Explore →</a>
+            <a href="apps/app-three/index.html" class="explore-link">Explore →</a>
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <!-- PopulistPedia Section -->
-    <section id="populistpedia">
-      <div class="spotlight-box">
-        <div>
-          <div class="eyebrow">
-            <span class="status-dot"></span>
-            Featured App
-          </div>
-          <h2 class="section-title">PopulistPedia</h2>
-          <p>
-            An interactive FAQ application synthesizing key concepts, findings, and debates from the papers I've read on populism.
-          </p>
-        </div>
-        <a href="apps/populistpedia/index.html" class="explore-pill">Open PopulistPedia →</a>
       </div>
     </section>
 
@@ -601,42 +566,118 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">Publications</h2>
-          <p class="section-subtitle">Selected papers, working drafts, and reports.</p>
         </div>
       </div>
 
+      <h3 class="pub-group-title">Journal Articles</h3>
       <ul class="pub-list">
         <li class="pub-item">
-          <div>
-            <div class="pub-meta">2026 • WORKING PAPER</div>
-            <div class="pub-title">Your Paper Title Goes Here</div>
-            <div class="pub-venue">Journal or Institution Name</div>
+          <span class="pub-year">2026</span>
+          <div class="pub-citation">
+            Gaio E Silva, João. <strong>“Democracy On the Ballot: Populist Parties and the Politics of Referendums on Democracy Reforms.”</strong> <em>Politics</em>.
           </div>
-          <a href="pdfs/paper-1.pdf" target="_blank" class="btn-ghost">PDF →</a>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2025</span>
+          <div class="pub-citation">
+            Lisi, Marco, and João Gaio E Silva. <strong>“The Beliefs of Young Parliamentary Candidates on Democracy and the Moderation Role of Populism.”</strong> <em>Political Research Exchange</em>.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2024</span>
+          <div class="pub-citation">
+            Gaio E Silva, João, and Marco Lisi. <strong>“Populism and Democratic Attitudes: Comparing Populist and Non-populist Candidates' Views on Democracy and its Alternatives.”</strong> <em>Party Politics</em>.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2024</span>
+          <div class="pub-citation">
+            Gaio E Silva, João. <strong>“Populist Parties and Democracy Reforms: A Quest for Transforming Representative Democracies?”</strong> <em>Acta Politica</em>.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2024</span>
+          <div class="pub-citation">
+            Serra-Silva, Sofia, and João Gaio E Silva. <strong>“Empowering the People: The Evolution and Impact of Portugal's Citizens Legislative Initiatives in a Comparative Perspective.”</strong> <em>Parliamentary Affairs</em>.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2024</span>
+          <div class="pub-citation">
+            Gaio E Silva, João, and André Marinha. <strong>“Calling a Spade a Spade: The Concept of Populism in the Portuguese Press (2012–2021).”</strong> <em>Análise Social</em> 59, no. 251: 2–34.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2023</span>
+          <div class="pub-citation">
+            Lisi, Marco, and João Gaio E Silva. <strong>“Campaigns without Civil Society? The Involvement of Organized Interests in Electoral Politics.”</strong> <em>Journal of Civil Society</em> 19, no. 4: 382–400.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2022</span>
+          <div class="pub-citation">
+            Gaio E Silva, João. <strong>“A Emergência de Novos Partidos Em Portugal: A Década de 2010.”</strong> <em>Relações Internacionais</em>, no. 76: 109–122.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2020</span>
+          <div class="pub-citation">
+            Lisi, Marco, and João Gaio E Silva. <strong>“Saving Representative Democracies? Institutional Reforms and Populist Agenda.”</strong> <em>Relações Internacionais</em>, Special Issue: 77–100.
+          </div>
         </li>
       </ul>
-    </section>
 
-    <!-- About Section -->
-    <section id="about">
-      <div class="section-header">
-        <h2 class="section-title">About</h2>
-      </div>
-      <p class="about-text">
-        Replace this paragraph with a brief bio about your background, research interests, and what drives your work. You can add as many paragraphs as you like.
-      </p>
+      <h3 class="pub-group-title">Book Chapters & Encyclopedia Entries</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-year">2026</span>
+          <div class="pub-citation">
+            Pereira, José Santana, and João Gaio E Silva. <strong>“Political Attitudes.”</strong> In <em>IPSA Companion to Political Science: A Practical Introduction to the 200 Most Important Concepts</em>, coord. Daniel Stockemer, Stephen W. Sawyer, and Audrey Gagnon. Konrad Adenauer Foundation.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2026</span>
+          <div class="pub-citation">
+            Marinha, André, João G. Conduto, and João Gaio E Silva. <strong>“Youth Representation in South Africa: From University Walls to Parliamentary Halls.”</strong> In <em>Youth Political Representation: A Global Perspective</em>, ed. Kira R. Kurz and Brittany Anlar. London: Palgrave Macmillan.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2023</span>
+          <div class="pub-citation">
+            Lisi, Marco, and João Gaio E Silva. <strong>“Portuguese Interest Groups and the European Union.”</strong> In <em>Interest Groups and Political Representation in Portugal and Beyond</em>, ed. Marco Lisi, 197–222. Cham: Springer Nature Switzerland.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2023</span>
+          <div class="pub-citation">
+            Loureiro, João, and João Gaio E Silva. <strong>“Interest Groups in the Media.”</strong> In <em>Interest Groups and Political Representation in Portugal and Beyond</em>, ed. Marco Lisi, 173–195. Cham: Springer Nature Switzerland.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2022</span>
+          <div class="pub-citation">
+            Nunes, Pedro, João Gaio E Silva, and Marco Lisi. <strong>“A Ação Dos Grupos de Interesse No Processo Legislativo: Estudos de Caso.”</strong> In <em>Os Grupos de Interesse No Sistema Político Português</em>, ed. Marco Lisi, 134–159. Portugal: Fundação Francisco Manuel dos Santos.
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2022</span>
+          <div class="pub-citation">
+            Gaio E Silva, João, and João Loureiro. <strong>“Os Grupos de Interesse Na Imprensa Portuguesa (1990–2019).”</strong> In <em>Os Grupos de Interesse No Sistema Político Português</em>, ed. Marco Lisi, 74–99. Portugal: Fundação Francisco Manuel dos Santos.
+          </div>
+        </li>
+      </ul>
     </section>
 
   </main>
 
   <!-- Contact Footer -->
   <footer id="contact">
-    <div>© 2026 João Gaio E Silva</div>
+    <div>© 2026 João Gaio e Silva</div>
     <div class="contact-links">
-      <a href="mailto:your.email@example.com">Email</a>
-      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+      <a href="mailto:jpsilva@fcsh.unl.pt">jpsilva@fcsh.unl.pt</a>
+      <a href="#" target="_blank">ORCID</a>
       <a href="#" target="_blank">Google Scholar</a>
-      <a href="#" target="_blank">LinkedIn</a>
+      <a href="#" target="_blank">Ciência Vitae</a>
     </div>
   </footer>
 
