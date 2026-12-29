@@ -348,7 +348,7 @@
       background: #ffffff;
     }
 
-    /* Publications (Editorial Academic List) */
+        /* Publications (Editorial Academic List) */
     .pub-group-title {
       font-size: 0.78rem;
       letter-spacing: 0.08em;
@@ -373,7 +373,7 @@
       grid-template-columns: 56px 1fr;
       gap: 1.25rem;
       align-items: baseline;
-      padding: 1.15rem 0;
+      padding: 1.1rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -387,8 +387,14 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .pub-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
     .pub-title {
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text);
       line-height: 1.4;
@@ -406,14 +412,9 @@
     }
 
     .pub-meta {
-      font-size: 0.87rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-top: 0.25rem;
-      line-height: 1.5;
-    }
-
-    .pub-meta em {
-      font-style: italic;
+      line-height: 1.4;
     }
 
     .pub-dot {
@@ -424,7 +425,7 @@
     .pub-keywords {
       font-size: 0.78rem;
       color: var(--text-faint);
-      margin-top: 0.3rem;
+      line-height: 1.4;
       letter-spacing: 0.01em;
     }
 
