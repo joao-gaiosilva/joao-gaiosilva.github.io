@@ -468,3 +468,61 @@ footer {
     gap: 0.35rem;
   }
 }
+
+/* View Switcher (By Type / By Year) */
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.view-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 0.45rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.view-btn + .view-btn {
+  border-left: 1px solid var(--border-strong);
+}
+
+.view-btn:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.view-btn.active {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+/* Grid for Data Directory Page */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Simple Placeholder / Skeleton Box */
+.placeholder-box {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 2.5rem;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.placeholder-box h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
