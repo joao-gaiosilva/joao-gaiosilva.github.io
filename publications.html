@@ -38,6 +38,20 @@
         </div>
       </div>
 
+      <!-- Interactive Search Toolbar -->
+      <div class="pub-toolbar">
+        <div class="pub-search-wrap">
+          <input
+            type="search"
+            id="pubSearch"
+            class="pub-search"
+            placeholder="Search by title, co-author, journal, or keyword..."
+            aria-label="Search publications"
+          />
+        </div>
+        <div id="pubCount" class="pub-count"></div>
+      </div>
+
       <div id="all-publications"></div>
     </section>
   </main>
@@ -56,19 +70,45 @@
   <script>
     const btnByType = document.getElementById("btnByType");
     const btnByYear = document.getElementById("btnByYear");
+    const searchInput = document.getElementById("pubSearch");
+    const countEl = document.getElementById("pubCount");
+    const container = document.getElementById("all-publications");
 
-    renderPublicationsByType("all-publications");
+    let currentMode = "type";
+
+    function updateView() {
+      const query = searchInput.value;
+      const shown = renderPublications("all-publications", currentMode, query);
+      countEl.textContent = query.trim()
+        ? `Showing ${shown} of ${PUBLICATIONS.length} publications`
+        : `${PUBLICATIONS.length} publications`;
+    }
+
+    updateView();
+
+    searchInput.addEventListener("input", updateView);
 
     btnByType.addEventListener("click", () => {
+      currentMode = "type";
       btnByType.classList.add("active");
       btnByYear.classList.remove("active");
-      renderPublicationsByType("all-publications");
+      updateView();
     });
 
     btnByYear.addEventListener("click", () => {
+      currentMode = "year";
       btnByYear.classList.add("active");
       btnByType.classList.remove("active");
-      renderPublicationsByYear("all-publications");
+      updateView();
+    });
+
+    // Clicking any keyword filters by that keyword
+    container.addEventListener("click", (e) => {
+      if (e.target.classList.contains("kw-link")) {
+        searchInput.value = e.target.dataset.kw;
+        updateView();
+        searchInput.focus();
+      }
     });
   </script>
 
