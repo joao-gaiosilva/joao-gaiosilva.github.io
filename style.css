@@ -686,3 +686,19 @@ footer {
 .cv-fallback a:hover {
   text-decoration: underline;
 }
+
+/* Embedded Interactive App */
+.app-embed-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.app-embed {
+  width: 100%;
+  height: 82vh;
+  min-height: 650px;
+  border: none;
+  display: block;
+}
