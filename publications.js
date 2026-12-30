@@ -140,14 +140,24 @@ const PUBLICATIONS = [
 ];
 
 // --- Automatic rendering (you don't need to edit below this line) ---
-function createPubItem(pub) {
+function createPubItem(pub, interactive = false) {
   const titleHtml = pub.url
     ? `<a href="${pub.url}" target="_blank" rel="noopener">${pub.title}</a>`
     : pub.title;
 
-  const keywordsHtml = pub.keywords
-    ? `<div class="pub-keywords">Keywords: ${pub.keywords}</div>`
-    : "";
+  let keywordsHtml = "";
+  if (pub.keywords) {
+    if (interactive) {
+      const clickable = pub.keywords
+        .split(",")
+        .map(k => k.trim())
+        .map(k => `<button type="button" class="kw-link" data-kw="${k}">${k}</button>`)
+        .join(", ");
+      keywordsHtml = `<div class="pub-keywords">Keywords: ${clickable}</div>`;
+    } else {
+      keywordsHtml = `<div class="pub-keywords">Keywords: ${pub.keywords}</div>`;
+    }
+  }
 
   return `
     <li class="pub-item">
@@ -169,41 +179,53 @@ function renderRecentPublications(containerId, limit = 5) {
   const sorted = [...PUBLICATIONS].sort((a, b) => b.year - a.year);
   const recent = sorted.slice(0, limit);
 
-  container.innerHTML = `<ul class="pub-list">${recent.map(createPubItem).join("")}</ul>`;
+  container.innerHTML = `<ul class="pub-list">${recent.map(p => createPubItem(p, false)).join("")}</ul>`;
 }
 
-// Publications tab: grouped dynamically by Type (sorted newest first inside each type)
-function renderPublicationsByType(containerId) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+// Filter helper: searches title, authors, venue, keywords, and year
+function filterPublications(query) {
+  const q = (query || "").trim().toLowerCase();
+  if (!q) return PUBLICATIONS;
 
-  const types = [...new Set(PUBLICATIONS.map(p => p.type))];
-
-  container.innerHTML = types.map(type => {
-    const items = PUBLICATIONS
-      .filter(p => p.type === type)
-      .sort((a, b) => b.year - a.year);
-
-    return `
-      <h3 class="pub-group-title">${type}</h3>
-      <ul class="pub-list">${items.map(createPubItem).join("")}</ul>
-    `;
-  }).join("");
+  return PUBLICATIONS.filter(p => {
+    const haystack = `${p.title} ${p.authors} ${p.venue} ${p.keywords} ${p.year}`.toLowerCase();
+    return haystack.includes(q);
+  });
 }
 
-// Publications tab: grouped dynamically by Year (newest year first)
-function renderPublicationsByYear(containerId) {
+// Publications tab: renders filtered list by Type or by Year
+function renderPublications(containerId, mode = "type", query = "") {
   const container = document.getElementById(containerId);
-  if (!container) return;
+  if (!container) return 0;
 
-  const years = [...new Set(PUBLICATIONS.map(p => p.year))].sort((a, b) => b - a);
+  const filtered = filterPublications(query);
 
-  container.innerHTML = years.map(year => {
-    const items = PUBLICATIONS.filter(p => p.year === year);
+  if (filtered.length === 0) {
+    container.innerHTML = `<p class="pub-empty">No publications match "${query}".</p>`;
+    return 0;
+  }
 
-    return `
-      <h3 class="pub-group-title">${year}</h3>
-      <ul class="pub-list">${items.map(createPubItem).join("")}</ul>
-    `;
-  }).join("");
+  if (mode === "year") {
+    const years = [...new Set(filtered.map(p => p.year))].sort((a, b) => b - a);
+    container.innerHTML = years.map(year => {
+      const items = filtered.filter(p => p.year === year);
+      return `
+        <h3 class="pub-group-title">${year}</h3>
+        <ul class="pub-list">${items.map(p => createPubItem(p, true)).join("")}</ul>
+      `;
+    }).join("");
+  } else {
+    const types = [...new Set(filtered.map(p => p.type))];
+    container.innerHTML = types.map(type => {
+      const items = filtered
+        .filter(p => p.type === type)
+        .sort((a, b) => b.year - a.year);
+      return `
+        <h3 class="pub-group-title">${type}</h3>
+        <ul class="pub-list">${items.map(p => createPubItem(p, true)).join("")}</ul>
+      `;
+    }).join("");
+  }
+
+  return filtered.length;
 }
