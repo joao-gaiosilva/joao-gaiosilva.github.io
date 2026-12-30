@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciência Política Sem Complicações — Explorar Dados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       DESIGN SYSTEM & VARIABLES (EXACT MATCH)
+       ========================================================= */
+    :root {
+      --bg: #0e1010;
+      --surface: #141717;
+      --surface-hover: #1a1e1e;
+      --border: rgba(236, 234, 228, 0.11);
+      --border-strong: rgba(236, 234, 228, 0.24);
+      --text: #eceae4;
+      --text-muted: #989b99;
+      --text-faint: #6b6e6c;
+      --accent: #d8c29d;
+      --accent-hover: #e6d4b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      /* Muted teal, soft plum, and warm ochre clouds (no grid) */
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 128, 108, 0.20), transparent 42%),
+        radial-gradient(circle at 86% 26%, rgba(116, 78, 104, 0.16), transparent 40%),
+        radial-gradient(circle at 78% 68%, rgba(204, 168, 114, 0.15), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(56, 112, 98, 0.14), transparent 44%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* =========================================================
+       1. HERO SPLIT BOX (EXACT MATCH TO SCREENSHOT)
+       ========================================================= */
+    .intro-box {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      background: rgba(20, 23, 23, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: visible;
+      position: relative;
+      z-index: 20;
+    }
+
+    .intro-content {
+      padding: 2.75rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      border-radius: 10px 0 0 10px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      border-left: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+      background-color: rgba(14, 17, 17, 0.65);
+      background-image:
+        radial-gradient(circle at 22% 20%, rgba(56, 134, 112, 0.30), transparent 55%),
+        radial-gradient(circle at 82% 35%, rgba(122, 82, 110, 0.22), transparent 52%),
+        radial-gradient(circle at 70% 85%, rgba(208, 172, 118, 0.24), transparent 55%);
+    }
+
+    .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      font-weight: 500;
+    }
+
+    .intro-content h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.15rem;
+    }
+
+    .intro-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.72;
+      margin-bottom: 1.55rem;
+    }
+
+    .intro-content em {
+      color: var(--text);
+      font-style: italic;
+    }
+
+    /* Search Bar + Live Autocomplete Dropdown */
+    .search-container {
+      position: relative;
+      width: 100%;
+      margin-bottom: 0.9rem;
+      z-index: 50;
+    }
+
+    .hero-search-form {
+      display: flex;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .hero-search-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(14, 16, 16, 0.78);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 0.68rem 1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .hero-search-input::placeholder {
+      color: var(--text-faint);
+    }
+
+    .hero-search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+
+    .autocomplete-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #141717;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      z-index: 100;
+    }
+
+    .autocomplete-dropdown.open {
+      display: block;
+    }
+
+    .ac-header {
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding: 0.55rem 0.9rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 16, 16, 0.5);
+    }
+
+    .ac-list {
+      list-style: none;
+    }
+
+    .ac-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.72rem 0.95rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.14s ease;
+    }
+
+    .ac-item:last-child {
+      border-bottom: none;
+    }
+
+    .ac-item:hover,
+    .ac-item.active {
+      background: var(--surface-hover);
+    }
+
+    .ac-item-title {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .ac-item.active .ac-item-title {
+      color: var(--accent);
+    }
+
+    .ac-item-tag {
+      flex-shrink: 0;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: rgba(14, 16, 16, 0.6);
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Quick Suggested Keywords */
+    .hero-hint {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-hint button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+
+    .hero-hint button:hover {
+      color: var(--accent);
+    }
+
+    /* Action Row Below Keywords */
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-subtle-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.25rem;
+      transition: color 0.15s ease;
+    }
+
+    .btn-subtle-link:hover {
+      color: var(--accent);
+    }
+
+    /* Right Column: Knowledge Base Card */
+    .kb-card {
+      width: 100%;
+      background: rgba(14, 16, 16, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .kb-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kb-card-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .kb-badge {
+      font-size: 0.7rem;
+      color: var(--accent);
+      border: 1px solid rgba(216, 194, 157, 0.35);
+      background: rgba(216, 194, 157, 0.08);
+      padding: 0.15rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .kb-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .kb-stat {
+      background: rgba(14, 16, 16, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem 0.45rem;
+      text-align: center;
+    }
+
+    .kb-stat-num {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.38rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kb-stat-label {
+      font-size: 0.69rem;
+      color: var(--text-faint);
+      line-height: 1.25;
+      margin-top: 0.15rem;
+    }
+
+    .kb-prompts-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-faint);
+      margin-bottom: 0.55rem;
+    }
+
+    .kb-prompts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .kb-prompt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(14, 16, 16, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.58rem 0.78rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .kb-prompt-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .kb-prompt-arrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       2. DYNAMIC ANSWER PANEL
+       ========================================================= */
+    .answer-panel {
+      display: none;
+      margin-top: 1.75rem;
+      background: rgba(20, 23, 23, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      animation: panelFadeIn 0.24s ease;
+    }
+
+    .answer-panel.visible {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .theme-badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(216, 194, 157, 0.09);
+      border: 1px solid rgba(216, 194, 157, 0.28);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    /* Natural-language Match Banner */
+    .nl-banner {
+      background: rgba(216, 194, 157, 0.07);
+      border: 1px solid rgba(216, 194, 157, 0.24);
+      border-radius: 6px;
+      padding: 0.85rem 1.05rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .nl-banner strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nl-alt-row {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(216, 194, 157, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nl-alt-label {
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      margin-right: 0.2rem;
+    }
+
+    .alt-pill {
+      background: rgba(14, 16, 16, 0.65);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.77rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .alt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .answer-headline {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+    }
+
+    .answer-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .answer-short {
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .answer-short p {
+      font-size: 0.98rem;
+      line-height: 1.74;
+      color: var(--text);
+    }
+
+    /* 3 Insight Blocks */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .insight-box {
+      background: rgba(14, 16, 16, 0.52);
+      border: 1px solid var(--border);
+      border-top: 2px solid rgba(216, 194, 157, 0.42);
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .insight-box h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .insight-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* Sources List */
+    .sources-block {
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .pub-list {
+      list-style: none;
+      margin-top: 0.35rem;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.88rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pub-year {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .pub-item > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .pub-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.42;
+    }
+
+    .pub-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .pub-meta strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pub-meta em {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .pub-dot {
+      margin: 0 0.4rem;
+      color: var(--text-faint);
+    }
+
+    .pub-cases {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      line-height: 1.45;
+    }
+
+    .pub-cases span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Footer of Answer Panel: Keywords + Related */
+    .answer-footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .kw-chip {
+      background: rgba(14, 16, 16, 0.6);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .kw-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .related-btn {
+      text-align: left;
+      background: rgba(14, 16, 16, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.81rem;
+      line-height: 1.38;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      transition: all 0.16s ease;
+    }
+
+    .related-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Empty / Off-topic State inside Answer Panel */
+    .empty-state {
+      text-align: left;
+    }
+
+    .empty-state h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* =========================================================
+       3. COLLAPSIBLE "VER TODAS AS PERGUNTAS" DIRECTORY
+       ========================================================= */
+    .directory-section {
+      display: none;
+      margin-top: 2.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: panelFadeIn 0.22s ease;
+    }
+
+    .directory-section.open {
+      display: block;
+    }
+
+    .directory-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .directory-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .theme-pill {
+      background: rgba(20, 23, 23, 0.78);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.34rem 0.82rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .theme-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .dir-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .dir-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.15rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .dir-item:hover {
+      background: rgba(26, 30, 30, 0.55);
+    }
+
+    .dir-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .dir-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      color: var(--text-faint);
+    }
+
+    .dir-item-theme {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dir-item-q {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .dir-item-teaser {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dir-item-cta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .dir-item:hover .dir-item-cta {
+      color: var(--accent);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 820px) {
+      .intro-box {
+        grid-template-columns: 1fr;
+      }
+      .intro-content {
+        padding: 2rem 1.5rem;
+        border-radius: 10px 10px 0 0;
+      }
+      .hero-visual {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 0 0 10px 10px;
+        padding: 1.75rem 1.5rem;
+      }
+      .insight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1.5rem 1rem 3rem;
+      }
+      .hero-search-form {
+        flex-direction: column;
+      }
+      .answer-panel {
+        padding: 1.5rem 1.25rem;
+      }
+      .pub-item {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+      .dir-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .ac-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <!-- =========================================================
+         1. SPLIT HERO BOX
+         ========================================================= -->
+    <section class="intro-box" aria-label="Pesquisa em Ciência Política">
+      <div class="intro-content">
+        <div class="kicker">CIÊNCIA POLÍTICA PARA TODOS</div>
+        <h1>Perguntas atuais sobre política, respondidas com ciência.</h1>
+        <p>
+          O que diz realmente a investigação sobre o crescimento da direita radical, os referendos ou o futuro da democracia?
+          Aqui traduzimos <em>estudos revistos por pares</em> em respostas diretas, sem jargão académico — sempre com as fontes, os autores e os países analisados.
+        </p>
+
+        <!-- Search Input + Live Autocomplete -->
+        <div class="search-container" id="searchContainer">
+          <form class="hero-search-form" id="searchForm" role="search" autocomplete="off">
+            <input
+              type="text"
+              id="searchInput"
+              class="hero-search-input"
+              placeholder="Escreva uma pergunta ou tema (ex: mainstream direita radical, imigração...)"
+              aria-label="Escreva uma pergunta ou tema"
+              aria-autocomplete="list"
+              aria-controls="autocompleteList"
+              aria-expanded="false"
+            />
+            <button type="submit" class="btn btn-primary">Pesquisar</button>
+          </form>
+
+          <div class="autocomplete-dropdown" id="autocompleteDropdown" role="region" aria-label="Sugestões de perguntas">
+            <div class="ac-header">Perguntas sugeridas</div>
+            <ul class="ac-list" id="autocompleteList" role="listbox"></ul>
+          </div>
+        </div>
+
+        <!-- Quick Suggested Keywords -->
+        <div class="hero-hint">
+          <span>Experimente:</span>
+          <button type="button" data-quick="imigração">imigração</button>
+          <span>&middot;</span>
+          <button type="button" data-quick="partidos tradicionais">partidos tradicionais</button>
+          <span>&middot;</span>
+          <button type="button" data-quick="referendos">referendos</button>
+          <span>&middot;</span>
+          <button type="button" data-quick="mulheres">mulheres</button>
+          <span>&middot;</span>
+          <button type="button" data-quick="populismo no poder">populismo no poder</button>
+          <span>&middot;</span>
+          <button type="button" data-quick="Alemanha">Alemanha</button>
+        </div>
+
+        <!-- Toggle Directory + Random Question -->
+        <div class="hero-actions">
+          <button type="button" class="btn" id="toggleDirectoryBtn" aria-expanded="false" aria-controls="directorySection">
+            Ver todas as perguntas (20)
+          </button>
+          <button type="button" class="btn-subtle-link" id="randomBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            Pergunta aleatória
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Knowledge Base Overview -->
+      <div class="hero-visual">
+        <div class="kb-card">
+          <div class="kb-card-header">
+            <span class="kb-card-title">Base de Conhecimento</span>
+            <span class="kb-badge">Revisão por Pares</span>
+          </div>
+
+          <div class="kb-stats">
+            <div class="kb-stat">
+              <div class="kb-stat-num">20</div>
+              <div class="kb-stat-label">Perguntas Atuais</div>
+            </div>
+            <div class="kb-stat">
+              <div class="kb-stat-num">67</div>
+              <div class="kb-stat-label">Estudos Citados</div>
+            </div>
+            <div class="kb-stat">
+              <div class="kb-stat-num">5</div>
+              <div class="kb-stat-label">Grandes Temas</div>
+            </div>
+          </div>
+
+          <div class="kb-prompts-title">Perguntas em Destaque</div>
+          <div class="kb-prompts">
+            <button type="button" class="kb-prompt-btn" data-open-id="1">
+              <span>Porque é que a direita radical tem crescido tanto nas eleições?</span>
+              <span class="kb-prompt-arrow">&rarr;</span>
+            </button>
+            <button type="button" class="kb-prompt-btn" data-open-id="3">
+              <span>Imitar o discurso sobre imigração trava a direita radical?</span>
+              <span class="kb-prompt-arrow">&rarr;</span>
+            </button>
+            <button type="button" class="kb-prompt-btn" data-open-id="10">
+              <span>Quem vota em partidos populistas é contra a democracia?</span>
+              <span class="kb-prompt-arrow">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. DYNAMIC ANSWER PANEL (HIDDEN BY DEFAULT)
+         ========================================================= -->
+    <section class="answer-panel" id="answerPanel" aria-live="polite"></section>
+
+    <!-- =========================================================
+         3. COLLAPSIBLE DIRECTORY ("VER TODAS AS PERGUNTAS")
+         ========================================================= -->
+    <section class="directory-section" id="directorySection" aria-label="Lista completa de perguntas">
+      <div class="directory-header">
+        <h2 class="directory-title">Todas as Perguntas</h2>
+        <div class="theme-pills" id="themePills" role="tablist" aria-label="Filtrar por tema"></div>
+      </div>
+      <ul class="dir-list" id="dirList"></ul>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. COMPLETE DATASET (20 CURATED QUESTIONS)
+         ========================================================= */
+      const QUESTIONS = [
+        {
+          id: 1,
+          theme: 'Direita Radical & Mainstream',
+          keywords: ['Direita Radical', 'Descontentamento', 'Economia', 'Sistema Eleitoral'],
+          concepts: ['RADICAL_RIGHT', 'POPULISM', 'GROWTH', 'VOTERS', 'REFORM'],
+          aliases: [
+            'porque cresce a extrema direita',
+            'causas do sucesso da direita radical',
+            'why is the radical right increasing electoral weight',
+            'razoes para o aumento de votos no chega afd',
+            'o que explica a subida do populismo'
+          ],
+          question: 'Porque é que a direita radical tem crescido tanto nas eleições?',
+          simpleAnswer:
+            'O crescimento da direita radical não se explica apenas pela economia nem apenas pela cultura: nasce da combinação entre sentir-se deixado para trás e sentir que os partidos tradicionais não representam nem ouvem essas preocupações. Além disso, as próprias regras eleitorais (como sistemas proporcionais) facilitam a entrada e o crescimento destes partidos.',
+          rationale:
+            'Durante anos debateu-se se o avanço populista era fruto de crise económica ou de falhas na representação política. Os investigadores testaram como estes fatores interagem e qual o papel das regras eleitorais.',
+          results:
+            'A privação económica e a distância percebida face ao governo alimentam atitudes populistas (Habersack & Wegscheider, 2024). A insatisfação com políticas concretas (imigração, economia, clima) pesa tanto como a escolaridade (Huber et al., 2023). Falhas de representação partidária aumentam sobretudo o sentimento anti-elite (Silva & Wratil, 2021), e os partidos tradicionais respondem menos aos «perdedores da globalização» (Brause & Kinski, 2022). No Reino Unido, a mudança para representação proporcional nas europeias explicou cerca de metade do crescimento da direita radical (Becher et al., 2022).',
+          implications:
+            'Travar o avanço populista exige mais do que melhorar indicadores económicos: implica reduzir o fosso de representação política e responder de forma credível às preocupações concretas de quem se sente ignorado.',
+          sources: [
+            { year: '2024', authors: 'Habersack & Wegscheider', title: 'Left Behind Economically or Politically? Economic Grievances, Representation, and Populist Attitudes', journal: 'Politics & Governance', cases: 'Alemanha (2021)' },
+            { year: '2023', authors: 'Huber, Jankowski & Wegscheider', title: 'Explaining Populist Attitudes: The Impact of Policy Discontent and Representation', journal: 'Politische Vierteljahresschrift', cases: 'Alemanha (imigração, economia e clima)' },
+            { year: '2021', authors: 'Silva & Wratil', title: 'Do parties’ representation failures affect populist attitudes?', journal: 'Political Science Research & Methods', cases: '12 países europeus' },
+            { year: '2022', authors: 'Brause & Kinski', title: 'Mainstream party agenda-responsiveness and the electoral success of right-wing populist parties in Europe', journal: 'Journal of European Public Policy', cases: '109 eleições em 26 países da UE (2004–2019)' },
+            { year: '2022', authors: 'Becher, González & Stegmueller', title: 'Proportional Representation and Right-Wing Populism', journal: 'British Journal of Political Science', cases: 'Reino Unido (reforma eleitoral proporcional de 1999)' }
+          ]
+        },
+        {
+          id: 2,
+          theme: 'Direita Radical & Mainstream',
+          keywords: ['Partidos Tradicionais', 'Direita Radical', 'Imigração', 'Agenda Política'],
+          concepts: ['MAINSTREAM', 'RADICAL_RIGHT', 'ACCOMMODATION', 'IMMIGRATION', 'GROWTH'],
+          aliases: [
+            'what happens to mainstream parties if radical right increases',
+            'como reagem os partidos do centro a extrema direita',
+            'impacto da direita radical nos partidos tradicionais',
+            'efeito nos partidos mainstream',
+            'agenda setting direita radical'
+          ],
+          question: 'O que acontece aos partidos tradicionais quando a direita radical ganha força?',
+          simpleAnswer:
+            'Quando a direita radical sobe nas eleições, os partidos tradicionais raramente ficam parados: deslocam os seus programas para posições mais restritivas sobre imigração, identidade cultural e acesso ao Estado Social, e passam a falar muito mais sobre esses temas. Este efeito acontece tanto no centro-direita como no centro-esquerda.',
+          rationale:
+            'A ciência política procura perceber se os programas partidários mudam apenas por causa da opinião pública ou se a simples pressão eleitoral de partidos desafiadores força os partidos estabelecidos a mudar de rumo.',
+          results:
+            'O sucesso eleitoral da direita radical leva os partidos tradicionais (incluindo o centro-esquerda) a adotar posições mais etnoculturais e restritivas na imigração e a aumentar a saliência do multiculturalismo (Abou-Chadi, 2016; Abou-Chadi & Krause, 2020). Na Alemanha, a influência da extrema-direita na agenda comunicacional dos partidos tradicionais cresceu fortemente, sobretudo na oposição (Gonzatti & Volker, 2025). Os partidos tradicionais também tendem a adaptar-se rapidamente ao «chauvinismo de bem-estar» (Schumacher & van Kersbergen, 2018), e a estratégia escolhida — ignorar, acomodar ou confrontar — molda o destino dos novos partidos (Meguid, 2005).',
+          implications:
+            'Mesmo sem governar, a direita radical consegue redefinir os temas centrais do debate nacional e puxar o centro político para posições mais restritivas.',
+          sources: [
+            { year: '2016', authors: 'Abou-Chadi', title: 'Niche Party Success and Mainstream Party Policy Shifts', journal: 'British Journal of Political Science', cases: '16 países da Europa Ocidental, 521 programas (1980–2011)' },
+            { year: '2020', authors: 'Abou-Chadi & Krause', title: 'The Causal Effect of Radical Right Success on Mainstream Parties\' Policy Positions', journal: 'British Journal of Political Science', cases: '23 países europeus (1980–2014)' },
+            { year: '2025', authors: 'Gonzatti & Volker', title: 'Far-right agenda setting: How the far right influences the political mainstream', journal: 'European Journal of Political Research', cases: 'Alemanha (1994–2021)' },
+            { year: '2005', authors: 'Meguid', title: 'Competition Between Unequals: The Role of Mainstream Party Strategy in Niche Party Success', journal: 'American Political Science Review', cases: '17 países da Europa Ocidental e França' },
+            { year: '2018', authors: 'Schumacher & van Kersbergen', title: 'Do mainstream parties adapt to the welfare chauvinism of populist parties?', journal: 'Party Politics', cases: 'França, Dinamarca, Países Baixos, Suécia, Noruega, Finlândia e Áustria' }
+          ]
+        },
+        {
+          id: 3,
+          theme: 'Direita Radical & Mainstream',
+          keywords: ['Imigração', 'Partidos Tradicionais', 'Direita Radical', 'Estratégia'],
+          concepts: ['MAINSTREAM', 'RADICAL_RIGHT', 'IMMIGRATION', 'ACCOMMODATION'],
+          aliases: [
+            'copiar a direita radical funciona',
+            'endurecer imigracao trava extrema direita',
+            'does accommodation work radical right',
+            'estrategias dos partidos mainstream contra a direita radical',
+            'roubar votos a extrema direita'
+          ],
+          question: 'Imitar o discurso sobre imigração trava a direita radical?',
+          simpleAnswer:
+            'Na grande maioria dos casos, não — e pode até ter o efeito contrário. Quando os partidos tradicionais endurecem o discurso sobre imigração para tentar travar a direita radical, tornam o tema mais visível e urgente para os eleitores, legitimam quem o colocou na agenda e raramente reconquistam votantes radicais.',
+          rationale:
+            'Uma das maiores dúvidas estratégicas na Europa atual é se a «acomodação» (adotar posições semelhantes às da direita radical) trava o seu crescimento ou se apenas a fortalece.',
+          results:
+            'Uma análise de 350 estratégias partidárias não encontrou provas de que acomodar a direita radical reduza o seu apoio — pelo contrário, tende a levar mais eleitores a migrar para ela (Krause, Cohen & Abou-Chadi, 2022). Aproximar-se destas posições aumenta a preocupação pública com a imigração (Williams & Hunger, 2022). Na Alemanha, os eleitores da AfD sentem forte alienação face aos partidos tradicionais e não mudam o voto mesmo quando estes endurecem o discurso (Chou et al., 2021). Nos países nórdicos, a cooptação raramente trava a direita radical a longo prazo (Heinze, 2018), embora um estudo sugira ganhos pontuais limitados para o centro-esquerda (Spoon & Klüver, 2020).',
+          implications:
+            'Tentar «roubar» a bandeira da imigração à direita radical costuma ampliar o terreno onde esta é mais forte, arriscando afastar eleitores moderados sem recuperar os radicais.',
+          sources: [
+            { year: '2022', authors: 'Krause, Cohen & Abou-Chadi', title: 'Does accommodation work? Mainstream party strategies and the success of radical right parties', journal: 'Political Science Research & Methods', cases: '350 estratégias em 108 contextos eleitorais, 13 países' },
+            { year: '2022', authors: 'Williams & Hunger', title: 'How challenger party issue entrepreneurship and mainstream party strategies drive public issue salience', journal: 'European Political Science Review', cases: '15 eleições em 8 países europeus' },
+            { year: '2021', authors: 'Chou, Dancygier, Egami & Jamal', title: 'Competing for Loyalists? How Party Positioning Affects Populist Radical Right Voting', journal: 'Comparative Political Studies', cases: 'Alemanha (eleitores da AfD)' },
+            { year: '2020', authors: 'Spoon & Klüver', title: 'Responding to far right challengers: does accommodation pay off?', journal: 'Journal of European Public Policy', cases: '15 eleições em 6 países europeus' },
+            { year: '2018', authors: 'Heinze', title: 'Strategies of mainstream parties towards their right-wing populist challengers', journal: 'West European Politics', cases: 'Dinamarca, Noruega, Suécia e Finlândia' }
+          ]
+        },
+        {
+          id: 4,
+          theme: 'Direita Radical & Mainstream',
+          keywords: ['Partidos Tradicionais', 'Populismo', 'Oposição'],
+          concepts: ['MAINSTREAM', 'POPULISM', 'ACCOMMODATION', 'POWER'],
+          aliases: [
+            'contagio populista nos partidos tradicionais',
+            'os partidos do centro usam discurso populista',
+            'populist zeitgeist mainstream parties',
+            'quando e que os partidos ficam mais populistas'
+          ],
+          question: 'Os partidos tradicionais estão a ficar mais populistas?',
+          simpleAnswer:
+            'Não de forma sistemática. Apesar da perceção de um «contágio populista» generalizado, os programas eleitorais dos partidos tradicionais não se tornaram mais populistas ao longo do tempo. O que acontece é que quase todos os partidos usam mais retórica populista quando estão na oposição e moderam o tom quando governam.',
+          rationale:
+            'Muitos comentadores falam num «espírito do tempo populista» que contamina todo o sistema partidário. Os investigadores mediram empiricamente se esse contágio ocorre nos programas eleitorais.',
+          results:
+            'Na Europa Ocidental, os programas dos partidos tradicionais não ficaram mais populistas em resposta ao sucesso de desafiadores populistas — curiosamente, são os próprios partidos populistas que moderam o seu populismo depois do sucesso inicial (Rooduijn, De Lange & Van der Brug, 2014). Na Alemanha e na Áustria, o grau de populismo varia estrategicamente consoante o partido perca votos ou passe para a oposição (Breyer, 2022).',
+          implications:
+            'O populismo não é apenas uma etiqueta fixa: funciona também como uma estratégia comunicacional que sobe na oposição e diminui quando os partidos assumem responsabilidades governativas.',
+          sources: [
+            { year: '2014', authors: 'Rooduijn, De Lange & Van der Brug', title: 'A populist Zeitgeist? Programmatic contagion by populist parties in Western Europe', journal: 'Party Politics', cases: 'França, Alemanha, Itália, Países Baixos e Reino Unido (1988–2008)' },
+            { year: '2022', authors: 'Breyer', title: 'Populist positions in party competition: Do parties strategically vary their degree of populism in reaction to vote and office loss?', journal: 'Party Politics', cases: 'Alemanha e Áustria' }
+          ]
+        },
+        {
+          id: 5,
+          theme: 'Populismo no Poder',
+          keywords: ['Populismo no Poder', 'Democracia', 'Erosão Democrática'],
+          concepts: ['POPULISM', 'POWER', 'EROSION', 'DEMOCRACY_SUPPORT'],
+          aliases: [
+            'populismo no governo e um perigo para a democracia',
+            'erosao democratica partidos populistas',
+            'threat or corrective populism in government',
+            'o que acontece a democracia quando populistas governam',
+            'hungria polonia america latina'
+          ],
+          question: 'Os partidos populistas destroem a democracia quando chegam ao poder?',
+          simpleAnswer:
+            'Depende fortemente do tipo de populismo, de governarem sozinhos ou em coligação e da solidez das instituições do país. Quando populistas exclusionários governam com maiorias absolutas em democracias mais frágeis, tendem de facto a erodir tribunais, imprensa e contrapesos. Em democracias com instituições fortes e governos de coligação, o impacto erosivo é muito mais contido.',
+          rationale:
+            'Existe um debate intenso sobre se o populismo no poder é uma ameaça inevitável ou um corretivo democrático. Estudos comparativos em dezenas de países permitem testar ambos os cenários.',
+          results:
+            'A governação populista tende a erodir os modelos eleitoral, liberal e deliberativo de democracia, sem evidência de efeito corretivo — mas esse desgaste diminui quanto mais fortes forem as instituições prévias (Ruth-Lovell & Grahn, 2022). Populistas exclusionários têm impacto mais negativo do que inclusivos, e apoiar um governo externamente sem entrar nele não degrada a democracia da mesma forma (Vittori, 2022). Na Hungria e Polónia, maiorias absolutas sem coligação permitiram atacar instituições e normas (Grzymala-Busse, 2019). Na América Latina, a erosão dos contrapesos exigiu vácuo político, forte apoio popular e novas constituições (Ruth, 2018). Globalmente, populistas na oposição podem elevar a participação, mas prejudicam salvaguardas como o Estado de Direito (Andreas & Bochsler, 2020).',
+          implications:
+            'O maior risco para a democracia não é a mera presença de populistas, mas a concentração de poder sem parceiros de coligação combinada com instituições frágeis.',
+          sources: [
+            { year: '2022', authors: 'Ruth-Lovell & Grahn', title: 'Threat or corrective to democracy? The relationship between populism and different models of democracy', journal: 'European Journal of Political Research', cases: '29 países europeus e 18 da América Latina (1995–2018)' },
+            { year: '2022', authors: 'Vittori', title: 'Threat or Corrective? Assessing the Impact of Populist Parties in Government on the Qualities of Democracy', journal: 'Government and Opposition', cases: '19 países (Global State of Democracy)' },
+            { year: '2019', authors: 'Grzymala-Busse', title: 'How Populists Rule: The Consequences for Democratic Governance', journal: 'Polity', cases: 'Hungria e Polónia' },
+            { year: '2018', authors: 'Ruth', title: 'Populism and the Erosion of Horizontal Accountability in Latin America', journal: 'Political Studies', cases: '98 mandatos presidenciais em 18 países da América Latina' },
+            { year: '2020', authors: 'Andreas & Bochsler', title: 'Hurricane or fresh breeze? Disentangling the populist effect on the quality of democracy', journal: 'European Political Science Review', cases: '53 democracias (1990–2016)' }
+          ]
+        },
+        {
+          id: 6,
+          theme: 'Populismo no Poder',
+          keywords: ['Parlamento', 'Coligações', 'Constituição', 'Populismo no Poder'],
+          concepts: ['POPULISM', 'POWER', 'PARLIAMENT', 'EROSION'],
+          aliases: [
+            'populistas em coligacao violam a constituicao',
+            'impacto dos populistas no parlamento',
+            'leis inconstitucionais direita radical governo',
+            'moderacao no governo coligacoes'
+          ],
+          question: 'Quando populistas governam em coligação, enfraquecem o Parlamento ou violam a Constituição?',
+          simpleAnswer:
+            'Em regra, não conseguem. Ao contrário do que acontece com maiorias absolutas na Hungria ou na Polónia, em democracias de coligação como a Áustria, a Finlândia ou a República Checa, os partidos populistas acabam por respeitar as regras parlamentares e não aprovam mais leis inconstitucionais do que os governos tradicionais.',
+          rationale:
+            'Fala-se muito da retórica anti-institucional dos populistas, mas era necessário medir o seu comportamento concreto dentro dos parlamentos e perante os tribunais constitucionais.',
+          results:
+            'Na Áustria (1980–2021), analisando mais de 2.000 leis revistas pelo Tribunal Constitucional, governos com o FPÖ não produziram mais leis inconstitucionais do que governos tradicionais, confirmando a hipótese de «inclusão-moderação» (König & Swalve, 2023). Na Finlândia, o Partido dos Finlandeses adaptou-se às regras parlamentares, tornando apenas o debate mais confrontacional (Poyet & Raunio, 2021). Na República Checa, coligações com populistas tiveram até menor eficácia legislativa (Zbíral, 2021). Num panorama comparado de 6 países, predominam a ausência de mudança ou o enfraquecimento parlamentar, sendo raros os efeitos positivos (Maatsch & Miklin, 2021).',
+          implications:
+            'Governar em coligação e sob escrutínio judicial tende a moderar os impulsos populistas na produção legislativa, ainda que o tom do debate parlamentar se torne mais polarizado.',
+          sources: [
+            { year: '2023', authors: 'König & Swalve', title: 'Do Populist Parties in Government Produce Unconstitutional Policies? Evidence from Austria 1980–2021', journal: 'European Journal of Political Research', cases: 'Áustria (1980–2021, +2.000 leis no Tribunal Constitucional)' },
+            { year: '2021', authors: 'Maatsch & Miklin', title: 'Representative Democracy in Danger? The Impact of Populist Parties in Government on the Powers and Practices of National Parliaments', journal: 'Parliamentary Affairs', cases: 'Áustria, Itália, Hungria, Polónia, República Checa e Finlândia' },
+            { year: '2021', authors: 'Zbíral', title: 'Do Coalition Governments with Populist Parties Attempt to Rationalise Law-Making in Parliaments?', journal: 'Parliamentary Affairs', cases: 'República Checa' },
+            { year: '2021', authors: 'Poyet & Raunio', title: 'Confrontational but Respecting the Rules: The Minor Impact of the Finns Party on Legislative–Executive Relations', journal: 'Parliamentary Affairs', cases: 'Finlândia (Finns Party)' }
+          ]
+        },
+        {
+          id: 7,
+          theme: 'Populismo no Poder',
+          keywords: ['Populismo no Poder', 'Promessas', 'Custo de Governar'],
+          concepts: ['POPULISM', 'POWER', 'COST_PROMISES'],
+          aliases: [
+            'populistas cumprem o programa eleitoral',
+            'custo de governar partidos populistas',
+            'porque falham os populistas no governo',
+            'sucesso na oposicao fracasso no governo'
+          ],
+          question: 'Os populistas cumprem mais promessas quando chegam ao governo — ou desgastam-se mais?',
+          simpleAnswer:
+            'Não cumprem mais promessas do que os outros partidos e costumam sofrer um desgaste eleitoral mais pesado por governarem. Na oposição destacam-se pela rutura, mas no governo comportam-se de forma muito parecida com os partidos tradicionais — perdendo a «pureza» anti-sistema que lhes dava votos.',
+          rationale:
+            'Os populistas prometem romper com a política tradicional e executar diretamente a vontade popular. Os investigadores testaram se a sua agenda governativa é mais fiel às promessas e qual o seu «custo de governar».',
+          results:
+            'Em Itália (1994–2021), a entrada de populistas no governo não aumentou a congruência entre promessas eleitorais e a agenda executiva (Puleo & Cavalieri, 2021). No governo comportam-se como partidos normais para demonstrar competência, reservando a diferença para a oposição (Cavalieri & Froio, 2021). Os partidos anti-sistema pagam um «custo de governar» adicional porque colaborar com o establishment destrói a pureza da sua mensagem (Van Spanje, 2011), enfrentando ainda crises internas de liderança e falta de quadros (Heinisch, 2003).',
+          implications:
+            'Governar expõe os partidos populistas aos mesmos compromissos e desgastes de qualquer outro partido — o que frequentemente os enfraquece após o primeiro mandato.',
+          sources: [
+            { year: '2021', authors: 'Puleo & Cavalieri', title: 'Electoral and Executive Agenda in Time of Populism: A Solemn Oath or Coalition Politics as Usual?', journal: 'Interdisciplinary Political Studies', cases: 'Itália (1994–2021)' },
+            { year: '2021', authors: 'Cavalieri & Froio', title: 'The behaviour of populist parties in parliament', journal: 'Italian Political Science Review', cases: 'Itália (1996–2019)' },
+            { year: '2011', authors: 'Van Spanje', title: 'Keeping the rascals in: Anti-political-establishment parties and their cost of governing', journal: 'European Journal of Political Research', cases: '51 partidos em 7 países da Europa Ocidental' },
+            { year: '2003', authors: 'Heinisch', title: 'Success in opposition – failure in government', journal: 'West European Politics', cases: 'Áustria (FPÖ), Itália e Países Baixos' }
+          ]
+        },
+        {
+          id: 8,
+          theme: 'Populismo no Poder',
+          keywords: ['Poder Local', 'Autarquias', 'Direita Radical', 'Imigração'],
+          concepts: ['RADICAL_RIGHT', 'POPULISM', 'POWER', 'LOCAL'],
+          aliases: [
+            'direita radical nas autarquias',
+            'populismo no poder local',
+            'o que fazem populistas em camaras municipais',
+            'governo local direita radical'
+          ],
+          question: 'O que muda quando a direita radical governa câmaras municipais?',
+          simpleAnswer:
+            'Ao nível municipal, a direita radical faz muito pouco para criar participação cidadã real, apesar do seu discurso sobre «dar voz ao povo». Em vez disso, centra a agenda autárquica em segurança e imigração com medidas restritivas — efeito que se amplia quando o presidente da câmara tem forte autonomia ou apoio do governo nacional.',
+          rationale:
+            'Quase toda a investigação foca-se em governos nacionais, ignorando o poder local — onde a proximidade com os cidadãos deveria, em teoria, facilitar a agenda participativa populista.',
+          results:
+            'Em municípios liderados pela direita radical (Wels na Áustria, Pádua e Cascina em Itália, Thun na Suíça), estes partidos pouco promovem formas participativas de governação; quando têm maior autonomia executiva, privilegiam uma ligação plebiscitária e nativista com «o povo» (Paxton, 2020). Segurança e imigração tornam-se prioridades claras mesmo quando o partido está na oposição nacional, mas a autonomia local e o apoio do governo nacional ampliam o alcance das medidas (Paxton, 2022).',
+          implications:
+            'O poder local funciona como laboratório da agenda de segurança e identidade da direita radical, expondo um fosso entre retórica participativa e prática governativa.',
+          sources: [
+            { year: '2020', authors: 'Paxton', title: 'Towards a Populist Local Democracy? The Consequences of Populist Radical Right Local Government Leadership in Western Europe', journal: 'Representation', cases: 'Wels (Áustria), Pádua (Itália) e Thun (Suíça)' },
+            { year: '2022', authors: 'Paxton', title: 'With a Little Help from Their Friends: The Consequences of Populists in National Government for Policymaking in Local Government', journal: 'Government and Opposition', cases: 'Wels/Steyr (Áustria) e Cascina/Pontedera (Itália)' }
+          ]
+        },
+        {
+          id: 9,
+          theme: 'Esquerda vs. Direita',
+          keywords: ['Esquerda vs. Direita', 'Populismo', 'Parlamento', 'Ideologia'],
+          concepts: ['POPULISM', 'LEFT_RIGHT', 'PARLIAMENT', 'DEMOCRACY_SUPPORT'],
+          aliases: [
+            'diferenca entre populismo de esquerda e de direita',
+            'populistas de esquerda e direita votam igual',
+            'left wing vs right wing populism',
+            'como definem o povo e a elite'
+          ],
+          question: 'Populismo de esquerda e populismo de direita são, no fundo, a mesma coisa?',
+          simpleAnswer:
+            'Não. Embora ambos oponham «o povo puro» à «elite corrupta» e atraiam eleitores com baixa confiança política, no dia a dia parlamentar e no impacto sobre a democracia pesa muito mais a sua ideologia de base (esquerda ou direita). A direita radical define «o povo» por critérios culturais e nativistas; a esquerda populista define-o em termos económicos.',
+          rationale:
+            'Um debate recorrente é se o populismo une os extremos ou se é apenas uma «ideologia fina» moldada pela esquerda ou pela direita que a acolhe.',
+          results:
+            'No parlamento neerlandês, o populista de esquerda (SP) vota quase sempre com a esquerda e o de direita (PVV) vota com a direita — o populismo não explica o voto parlamentar (Otjes & Louwerse, 2015). A ideologia de base determina quem é excluído: o nativismo exclui por critérios culturais, enquanto a esquerda económica exclui elites económicas (Meijers, Huber & Zaslove, 2025). Em 30 países europeus, direita e esquerda populistas têm efeitos distintos sobre a qualidade da democracia, sobretudo nos direitos das minorias (Huber & Schimpf, 2017). Entre eleitores, a desconfiança une ambos, mas as razões de voto continuam ideologicamente opostas (Akkerman et al., 2017).',
+          implications:
+            'Tratar todo o populismo como igual oculta diferenças decisivas: o impacto de um partido nos direitos das minorias e nas políticas públicas depende sobretudo de ser de esquerda ou de direita.',
+          sources: [
+            { year: '2015', authors: 'Otjes & Louwerse', title: 'Populists in Parliament: Comparing Left-Wing and Right-Wing Populism in the Netherlands', journal: 'Political Studies', cases: 'Países Baixos (SP e PVV)' },
+            { year: '2025', authors: 'Meijers, Huber & Zaslove', title: 'The anatomy of populist ideology: How political parties define ‘the people’ and ‘the elite’', journal: 'European Journal of Political Research', cases: 'Partidos europeus (análise comparada)' },
+            { year: '2017', authors: 'Huber & Schimpf', title: 'On the Distinct Effects of Left-Wing and Right-Wing Populism on Democratic Quality', journal: 'Politics & Governance', cases: '30 países europeus (1990–2012)' },
+            { year: '2017', authors: 'Akkerman, Zaslove & Spruyt', title: '‘We the People’ or ‘We the Peoples’? A Comparison of Support for the Populist Radical Right and Populist Radical Left', journal: 'Swiss Political Science Review', cases: 'Países Baixos' }
+          ]
+        },
+        {
+          id: 10,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Democracia', 'Eleitores', 'Populismo', 'Nativismo'],
+          concepts: ['POPULISM', 'RADICAL_RIGHT', 'VOTERS', 'DEMOCRACY_SUPPORT'],
+          aliases: [
+            'eleitores populistas sao antidemocraticos',
+            'os votantes da direita radical rejeitam a democracia',
+            'que tipo de democracia querem os populistas',
+            'nativismo e apoio a democracia'
+          ],
+          question: 'Quem vota em partidos populistas é contra a democracia?',
+          simpleAnswer:
+            'Em regra, não. Os cidadãos com atitudes populistas apoiam o princípio da democracia tanto quanto os restantes; o que rejeitam é a forma como a democracia atual funciona — sobretudo os partidos políticos como intermediários. Contudo, quando o populismo se combina com o nativismo, cresce a aceitação de limitar direitos de minorias e travões ao poder.',
+          rationale:
+            'Receia-se muitas vezes que o crescimento populista signifique que milhões de cidadãos desejam uma ditadura. Os estudos testaram que modelo democrático estes eleitores realmente preferem.',
+          results:
+            'Cidadãos populistas estão insatisfeitos com o funcionamento da democracia, mas não apoiam menos o princípio democrático nem várias instituições liberais — rejeitam é a mediação partidária (Zaslove & Meijers, 2023). Em quatro países europeus, populistas e não-populistas aspiram a sistemas parecidos, mas os populistas acumulam exigências contraditórias difíceis de satisfazer em simultâneo (Wuttke et al., 2022). Na Alemanha, o apoio à AfD liga-se ao descontentamento político e a uma visão maioritária que desvaloriza o pluralismo (König, 2020). Já o nativismo associa-se a aceitar menos direitos de minorias e menos contrapesos se isso favorecer os nativos (Kokkonen & Linde, 2023).',
+          implications:
+            'A maioria dos eleitores populistas não quer derrubar a democracia — quer uma democracia mais responsiva. O risco autoritário surge sobretudo da junção com o nativismo excludente.',
+          sources: [
+            { year: '2023', authors: 'Zaslove & Meijers', title: 'Populist Democrats? Unpacking the Relationship Between Populist and Democratic Attitudes at the Citizen Level', journal: 'Political Studies', cases: 'Países Baixos (3 estudos)' },
+            { year: '2022', authors: 'Wuttke, Schimpf & Schoen', title: 'Populist Citizens in four European Countries: Widespread Dissatisfaction goes with Contradictory but Pro-democratic Regime Preferences', journal: 'Swiss Political Science Review', cases: 'Suíça, França, Alemanha e Reino Unido' },
+            { year: '2020', authors: 'König', title: 'Support for a populist form of democratic politics or political discontent?', journal: 'Electoral Studies', cases: 'Alemanha (AfD)' },
+            { year: '2023', authors: 'Kokkonen & Linde', title: 'Nativist attitudes and opportunistic support for democracy', journal: 'West European Politics', cases: 'Cidadãos europeus' }
+          ]
+        },
+        {
+          id: 11,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Eleitores', 'Militantes', 'Representação', 'Abstenção'],
+          concepts: ['POPULISM', 'RADICAL_RIGHT', 'VOTERS', 'GROWTH'],
+          aliases: [
+            'quem sao os militantes populistas',
+            'populistas aumentam o interesse pela politica',
+            'os populistas representam quem dizem representar',
+            'corretivo da democracia abstencao'
+          ],
+          question: 'Os partidos populistas dão mesmo voz aos «esquecidos» e mobilizam quem não votava?',
+          simpleAnswer:
+            'Apenas parcialmente. A direita radical afirma representar reformados, polícias ou zonas rurais, mas a maioria desses grupos rejeita essa representação. Os militantes populistas são muito parecidos com os dos outros partidos, e o crescimento populista aumenta o interesse pela política em todos os grupos sociais por igual — sem curar a abstenção.',
+          rationale:
+            'Os populistas apresentam-se como a voz dos cidadãos esquecidos e marginalizados. A investigação testou se esses grupos aceitam essa representação e se os populistas mobilizam mesmo novos públicos.',
+          results:
+            'Na Áustria (FPÖ) e Alemanha (AfD), a maioria dos grupos que os partidos afirmam representar rejeita essa reivindicação, apesar de alguma presença descritiva no parlamento (Heinisch & Werner, 2019). Em 24 países, militantes populistas e não-populistas têm perfis muito semelhantes, exceto rendimento ligeiramente mais baixo e menor prática religiosa (Dassonneville & McAllister, 2023). O sucesso populista eleva o interesse político de forma igual entre ricos e pobres ou mais e menos escolarizados (Nemčok et al., 2023). Na Grécia (SYRIZA), existia forte desfasamento ideológico entre candidatos e eleitores (Andreadis & Stavrakakis, 2017), e não há prova de que o populismo cure a queda na participação eleitoral (Giebler & Werner, 2020).',
+          implications:
+            'Os partidos populistas agitam o debate e aumentam o interesse político geral, mas enfrentam as mesmas dificuldades dos partidos tradicionais em mobilizar cidadãos verdadeiramente afastados.',
+          sources: [
+            { year: '2023', authors: 'Dassonneville & McAllister', title: 'Are they different? A comparative study of European populist party members', journal: 'Party Politics', cases: '24 países (N = 63.106)' },
+            { year: '2019', authors: 'Heinisch & Werner', title: 'Who Do Populist Radical Right Parties Stand For?', journal: 'Representation', cases: 'Áustria (FPÖ) e Alemanha (AfD)' },
+            { year: '2023', authors: 'Nemčok et al.', title: 'Softening the corrective effect of populism: populist parties’ impact on political interest', journal: 'West European Politics', cases: '16 países da Europa Ocidental e Alemanha' },
+            { year: '2017', authors: 'Andreadis & Stavrakakis', title: 'European Populist Parties in Government: How Well are Voters Represented?', journal: 'Swiss Political Science Review', cases: 'Grécia (SYRIZA e ANEL)' },
+            { year: '2020', authors: 'Giebler & Werner', title: 'Cure, Poison or Placebo? The Consequences of Populist and Radical Party Success for Representative Democracy', journal: 'Representation', cases: 'Europa (estudo comparado)' }
+          ]
+        },
+        {
+          id: 12,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Descontentamento', 'Polarização', 'Direita Radical'],
+          concepts: ['RADICAL_RIGHT', 'VOTERS', 'SATISFACTION', 'DEMOCRACY_SUPPORT'],
+          aliases: [
+            'insatisfacao democratica eleitores direita radical',
+            'porque continuam zangados quando o partido sobe',
+            'polarizacao afetiva satisfacao com a democracia'
+          ],
+          question: 'Porque é que os eleitores da direita radical continuam insatisfeitos mesmo quando o seu partido cresce?',
+          simpleAnswer:
+            'Porque a sua insatisfação depende sobretudo da forte rejeição emocional («ódio ao grupo rival») face a quem vence o poder. Mesmo quando o seu partido bate recordes de votos ou entra no parlamento, a vitória do adversário do establishment puxa a satisfação com a democracia para baixo.',
+          rationale:
+            'Normalmente, o crescimento eleitoral de um partido aumenta a satisfação dos seus apoiantes com a democracia. Nos eleitores da direita radical observa-se frequentemente o oposto.',
+          results:
+            'Nas eleições presidenciais francesas de 2022, a queda na satisfação democrática dos eleitores radicais foi explicada pelos afetos negativos em relação ao vencedor rival (Macron): salientar a provável vitória de Macron reduziu a satisfação em quase 1,5 pontos numa escala de 10 (Canalejo-Molero & Juratic, 2024). Na Austrália, Canadá e Nova Zelândia, apoiantes da direita populista mantêm níveis persistentemente mais altos de desdém político e insatisfação democrática do que qualquer outro grupo (Bowler et al., 2016).',
+          implications:
+            'A polarização afetiva — encarar o adversário político como um inimigo inaceitável — impede que a representação parlamentar, por si só, reconcilie estes eleitores com o sistema.',
+          sources: [
+            { year: '2024', authors: 'Canalejo-Molero & Juratic', title: 'Blinded by Out-group Hatred. Why do Radical Right Party Entry Reduce its Voters’ Satisfaction with Democracy?', journal: 'OSF PrePrints', cases: 'Eleições Presidenciais Francesas (2022)' },
+            { year: '2016', authors: 'Bowler, Denemark, Donovan & McDonnell', title: 'Right-wing populist party supporters: Dissatisfied but not direct democrats', journal: 'European Journal of Political Research', cases: 'Austrália, Canadá e Nova Zelândia' }
+          ]
+        },
+        {
+          id: 13,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Género', 'Mulheres', 'Direita Radical', 'Democracia'],
+          concepts: ['RADICAL_RIGHT', 'GENDER', 'VOTERS', 'DEMOCRACY_SUPPORT'],
+          aliases: [
+            'diferenca de genero voto direita radical',
+            'gender gap radical right',
+            'porque e que os homens votam mais na extrema direita',
+            'mulheres e direita radical'
+          ],
+          question: 'Porque é que menos mulheres votam na direita radical populista?',
+          simpleAnswer:
+            'Uma explicação central está na forma como homens e mulheres entendem a democracia: as mulheres atribuem, em média, maior importância à proteção dos direitos das minorias e aos limites ao poder da maioria. Como a direita radical defende frequentemente que a «vontade da maioria» deve prevalecer sem travões, gera-se um desalinhamento claro com o eleitorado feminino.',
+          rationale:
+            'O chamado «fosso de género na direita radical» é um dos padrões mais consistentes nas eleições europeias. Este estudo testou se diferentes conceções de democracia ajudam a explicá-lo.',
+          results:
+            'Na Suíça (partido SVP), os dados confirmam que a maior importância atribuída pelas mulheres à proteção dos direitos das minorias explica grande parte do seu afastamento face à direita radical populista, cuja visão maioritária rejeita travões em favor de minorias (Jansesberger & Rhein, 2024).',
+          implications:
+            'A diferença de género no voto radical não se reduz a fatores económicos ou de estilo: reflete valores democráticos profundos sobre inclusão e proteção de minorias.',
+          sources: [
+            { year: '2024', authors: 'Jansesberger & Rhein', title: 'Different Perspectives on Democracy as an Explanation for the “Populist Radical Right Gender Gap”?', journal: 'Politics & Governance', cases: 'Suíça (SVP)' }
+          ]
+        },
+        {
+          id: 14,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Clima', 'Populismo', 'Ciência', 'Anti-elite'],
+          concepts: ['POPULISM', 'CLIMATE', 'VOTERS'],
+          aliases: [
+            'populismo e alteracoes climaticas',
+            'oposicao a politicas ambientais',
+            'clima ciencia anti-elite populistas',
+            'porque rejeitam medidas verdes'
+          ],
+          question: 'Porque é que eleitores populistas tendem a opor-se às políticas climáticas?',
+          simpleAnswer:
+            'Não é apenas uma divisão entre direita e esquerda. A oposição populista às políticas climáticas passa sobretudo por duas desconfianças anti-elite: a ideia de que a ciência climática não é fiável e a crença de que os políticos usam as alterações climáticas apenas para ganho próprio — padrão que surge tanto à direita como à esquerda.',
+          rationale:
+            'Sabia-se que o populismo se associa ao ceticismo climático, mas faltava compreender quais os mecanismos psicológicos e políticos que ligam uma coisa à outra.',
+          results:
+            'Nos Países Baixos, a relação entre atitudes populistas e oposição à ação climática é mediada por duas disposições anti-elite: desconfiança na fiabilidade da ciência climática e convicção de que os políticos instrumentalizam o clima. Este mecanismo funciona tanto em indivíduos de esquerda como de direita (Meijers, van Drunen & Jacobs, 2022).',
+          implications:
+            'Comunicar políticas climáticas apenas de cima para baixo, com discursos técnicos de especialistas, pode reforçar a resistência populista; é essencial construir confiança e mostrar benefícios concretos para os cidadãos.',
+          sources: [
+            { year: '2022', authors: 'Meijers, van Drunen & Jacobs', title: 'It\'s a hoax! The mediating factors of populist climate policy opposition', journal: 'West European Politics', cases: 'Países Baixos' }
+          ]
+        },
+        {
+          id: 15,
+          theme: 'Referendos & Reformas',
+          keywords: ['Referendos', 'Populismo', 'Assembleias de Cidadãos'],
+          concepts: ['POPULISM', 'REFERENDUM', 'PARTICIPATION', 'RADICAL_RIGHT'],
+          aliases: [
+            'populistas usam mais referendos',
+            'referendos sao populistas',
+            'democracia direta e populismo',
+            'assembleias de cidadaos e populistas'
+          ],
+          question: 'Os partidos populistas fazem mesmo mais referendos — ou é só discurso?',
+          simpleAnswer:
+            'É sobretudo discurso. Apesar de falarem constantemente em «dar a palavra ao povo», na prática os partidos populistas na Europa convocam menos referendos do que a sua retórica sugere. Além disso, os partidos populistas só apoiam assembleias de cidadãos quando o resultado lhes convém — ao contrário dos seus eleitores, que gostam genuinamente de participar.',
+          rationale:
+            'Associa-se quase automaticamente populismo a referendos. A investigação comparou o discurso partidário com o uso real destes instrumentos na Europa.',
+          results:
+            'Em 25 países europeus, o aumento dos referendos não é fruto da política populista; os populistas usam menos referendos do que pregam, embora ganhem três quartos dos que iniciam (Gherghina & Silagadze, 2020). Na Alemanha, a mobilização da AfD não trouxe mais referendos e tornou os partidos tradicionais mais céticos (Weisskircher, 2023). Nas assembleias de cidadãos, os partidos populistas são oportunistas, mas os cidadãos populistas avaliam a experiência tão positivamente como os outros (Jacobs, 2023). Por fim, referendos desenhados como «referendos corretivos» reforçam o pluralismo em vez do populismo (van Crombrugge, 2021).',
+          implications:
+            'Há uma diferença clara entre os partidos populistas (que usam a democracia direta como retórica) e os cidadãos populistas (que valorizam participar quando têm oportunidade real).',
+          sources: [
+            { year: '2020', authors: 'Gherghina & Silagadze', title: 'Populists and Referendums in Europe: Dispelling the Myth', journal: 'The Political Quarterly', cases: '25 países europeus' },
+            { year: '2023', authors: 'Weisskircher', title: 'Direct Democracy and the Impact of the Alternative for Germany (AfD)?', journal: 'Sovereignty in Conflict', cases: 'Alemanha (AfD)' },
+            { year: '2023', authors: 'Jacobs', title: 'Populists and citizens’ assemblies: Caught between strategy and principles?', journal: 'De Gruyter Handbook of Citizens\' Assemblies', cases: 'França e Países Baixos' },
+            { year: '2021', authors: 'van Crombrugge', title: 'Are Referendums Necessarily Populist?', journal: 'Representation', cases: 'Suíça e Países Baixos' }
+          ]
+        },
+        {
+          id: 16,
+          theme: 'Referendos & Reformas',
+          keywords: ['Referendos', 'Satisfação Democrática', 'Democracia Direta'],
+          concepts: ['REFERENDUM', 'SATISFACTION', 'POPULISM', 'DEMOCRACY_SUPPORT'],
+          aliases: [
+            'referendos melhoram a satisfacao democratica',
+            'os populistas aceitam perder referendos',
+            'quem participa nos referendos',
+            'os governos controlam os referendos'
+          ],
+          question: 'Fazer mais referendos deixa as pessoas mais satisfeitas com a democracia?',
+          simpleAnswer:
+            'Não automaticamente. Ter mais referendos não garante por si só maior satisfação geral com a democracia, embora ajude a aproximar vencedores e perdedores das eleições e raramente seja manipulado pelos governos. Um dado curioso: os eleitores populistas aceitam perder um referendo melhor do que se costuma pensar, mas participam menos neles do que dizem querer.',
+          rationale:
+            'A democracia direta é frequentemente apresentada como a cura para a crise de confiança. Os investigadores testaram o seu efeito real na satisfação, na participação e no controlo governamental.',
+          results:
+            'Não há relação geral robusta entre quantidade de democracia direta e satisfação democrática, mas existe uma interação que reduz a distância entre vencedores e perdedores eleitorais (Leemann & Stadelmann-Steffen, 2022). Contrariamente ao senso comum, cidadãos populistas aceitam resultados desfavoráveis de referendos mais facilmente do que não-populistas (Werner & Jacobs, 2021). Contudo, na Alemanha, simpatizam muito com referendos mas participam menos na prática (Trüdinger & Bächtiger, 2023). Historicamente, em 12 democracias ocidentais, os governos falharam na maioria das tentativas de controlar referendos constitucionais (apenas 15,6% foram controlados), funcionando estes como salvaguardas (Qvortrup, 2002).',
+          implications:
+            'Referendos bem desenhados dão legitimidade às decisões e não são facilmente manipuláveis pelos governos, mas não substituem o bom funcionamento das instituições representativas.',
+          sources: [
+            { year: '2022', authors: 'Leemann & Stadelmann-Steffen', title: 'Satisfaction With Democracy: When Government by the People Brings Electoral Losers and Winners Together', journal: 'Comparative Political Studies', cases: 'EUA, Suíça, Alemanha e Áustria' },
+            { year: '2021', authors: 'Werner & Jacobs', title: 'Are Populists Sore Losers? Explaining Populist Citizens’ Preferences for and Reactions to Referendums', journal: 'British Journal of Political Science', cases: 'Países Baixos (Referendo de 2018)' },
+            { year: '2023', authors: 'Trüdinger & Bächtiger', title: 'Attitudes vs. actions? Direct-democratic preferences and participation of populist citizens', journal: 'West European Politics', cases: 'Alemanha' },
+            { year: '2002', authors: 'Qvortrup', title: 'Are Referendums Controlled and Pro-hegemonic?', journal: 'Political Studies', cases: '12 democracias ocidentais' }
+          ]
+        },
+        {
+          id: 17,
+          theme: 'Referendos & Reformas',
+          keywords: ['Reformas', 'Inércia Institucional', 'Partidos Tradicionais', 'Parlamento'],
+          concepts: ['REFORM', 'MAINSTREAM', 'PARTICIPATION', 'PARLIAMENT', 'POWER'],
+          aliases: [
+            'inercia institucional reformas democraticas',
+            'porque os partidos nao querem mudancas democraticas',
+            'quem apoia inovacoes democraticas no parlamento',
+            'reforma politica europa'
+          ],
+          question: 'Porque é que os partidos resistem tanto a reformar a democracia?',
+          simpleAnswer:
+            'Porque quem ganha com as regras atuais tem poucos incentivos para as alterar. Quanto mais tempo um partido passa no governo, menos apoia inovações democráticas. Mesmo quando prometem reformas nos programas para responder à pressão populista, as mudanças costumam ser pequenas e incrementais — ou acabam na gaveta.',
+          rationale:
+            'Se tantos cidadãos pedem renovação democrática, porque é que a inércia institucional vence quase sempre a inovação?',
+          results:
+            'Em 50 partidos de 15 parlamentos europeus, os partidos no governo são muito menos favoráveis a inovações democráticas do que a oposição — e quanto mais tempo governam, menor o apoio (Núñez, Close & Bedock, 2017). Deputados de esquerda (socialistas e verdes) apoiam mais inovações deliberativas do que conservadores, liberais e democratas-cristãos (Junius et al., 2020). Na Europa Ocidental, as reformas acontecem sobretudo por pequenos ajustes dentro do modelo representativo (Bedock, 2017). Na Alemanha (2017–2021), apesar da retórica reformista, o governo aumentou o financiamento partidário e nunca criou a comissão de reforma prometida (Best, 2025).',
+          implications:
+            'A reforma democrática raramente nasce espontaneamente de quem detém o poder; depende de pressão pública sustentada, crises políticas ou entrada de novos atores.',
+          sources: [
+            { year: '2017', authors: 'Núñez, Close & Bedock', title: 'Changing Democracy? Why Inertia Is Winning Over Innovation', journal: 'Representation', cases: '50 partidos em 15 parlamentos europeus' },
+            { year: '2017', authors: 'Bedock', title: 'Reforming Democracy: Institutional Engineering in Western Europe', journal: 'Oxford University Press', cases: 'Europa Ocidental (França, Irlanda e Itália)' },
+            { year: '2025', authors: 'Best', title: '‘A New Dynamic’ for German Democracy? Democracy Reforms Between Populist Demands and Governmental Strategies', journal: 'German Politics', cases: 'Alemanha (2017–2021)' },
+            { year: '2020', authors: 'Junius, Matthieu, Caluwaerts & Erzeel', title: 'Is It Interests, Ideas or Institutions? Explaining Elected Representatives\' Positions Toward Democratic Innovations', journal: 'Frontiers in Political Science', cases: '15 países europeus' }
+          ]
+        },
+        {
+          id: 18,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Partidos Tradicionais', 'Desconfiança', 'Tecnocratas'],
+          concepts: ['PARTIES_DISTRUST', 'TECHNOCRATS', 'VOTERS', 'DEMOCRACY_SUPPORT', 'REFORM'],
+          aliases: [
+            'desconfianca nos partidos politicos',
+            'porque as pessoas nao gostam de partidos',
+            'preferencia por tecnocratas especialistas',
+            'parlamento povo ou tecnocratas'
+          ],
+          question: 'Porque é que os cidadãos acham os partidos necessários, mas detestam-nos?',
+          simpleAnswer:
+            'Porque separam a função da conduta: reconhecem que os partidos são indispensáveis para organizar a democracia, mas reprovam a forma como se comportam (percebida como pouco íntegra ou desligada das pessoas). Quando alguém discorda muito das políticas atuais num tema que lhe interessa, tende a querer tirar poder ao Parlamento — entregando-o aos cidadãos ou a especialistas independentes.',
+          rationale:
+            'Os partidos surgem quase sempre no fundo das tabelas de confiança, mas a maioria dos cidadãos admite que sem eles não há democracia. Como explicar este paradoxo?',
+          results:
+            'Os eleitores avaliam os partidos por duas dimensões: «ligações funcionais» (acham-nos necessários para a democracia) e «ligações virtuosas» (detestam-nos por considerarem a sua conduta pouco virtuosa) (Kölln & Pedersen, 2024). A insatisfação com políticos eleitos leva cidadãos a desejar tanto democracia participativa como governo de especialistas (Bedock & Pilet, 2018). A escolha entre Parlamento, povo ou tecnocratas é muitas vezes instrumental: quem está mais longe do status quo num tema importante quer retirar a decisão ao Parlamento (Beiser-McGrath et al., 2022).',
+          implications:
+            'O problema não é a existência de partidos, mas a conduta percebida dos políticos. Transparência, ética e proximidade contam mais para recuperar confiança do que reinventar o sistema do zero.',
+          sources: [
+            { year: '2024', authors: 'Kölln & Pedersen', title: 'Virtuous party linkages: Developing a data-based analytical model to explain voters’ attitudes towards political parties', journal: 'European Journal of Political Research', cases: 'Dinamarca' },
+            { year: '2018', authors: 'Bedock & Pilet', title: 'Could Representative Democracy Be Reformed? A Citizens\' perspective', journal: 'ECPR Joint Sessions', cases: 'França' },
+            { year: '2022', authors: 'Beiser-McGrath, Huber, Bernauer & Koubi', title: 'Parliament, People or Technocrats? Explaining Mass Public Preferences on Delegation of Policymaking Authority', journal: 'Comparative Political Studies', cases: 'Alemanha, Suíça e Reino Unido' }
+          ]
+        },
+        {
+          id: 19,
+          theme: 'Populismo no Poder',
+          keywords: ['Erosão Democrática', 'Constituição', 'Democracia'],
+          concepts: ['EROSION', 'DEMOCRACY_SUPPORT', 'POPULISM', 'VOTERS', 'POWER'],
+          aliases: [
+            'porque os eleitores nao punem ataques a democracia',
+            'constitucionalismo populista',
+            'retrocesso democratico tolerancia dos cidadaos',
+            'como os lideres autoritarios justificam reformas'
+          ],
+          question: 'Porque é que alguns cidadãos toleram governos que enfraquecem a democracia?',
+          simpleAnswer:
+            'Porque nem todos entendem a mesma coisa quando falam em «democracia». Quem vê a democracia apenas como «a maioria manda» pode não encarar ataques aos tribunais ou à imprensa como um retrocesso democrático. Além disso, líderes populistas usam justamente o vocabulário da soberania popular e da participação para justificar a concentração de poder.',
+          rationale:
+            'Espera-se muitas vezes que os eleitores castiguem automaticamente governos que enfraquecem a democracia. Os estudos investigam porque é que esse mecanismo falha em tantos países.',
+          results:
+            'Na Alemanha e na Polónia, a oposição dos cidadãos ao retrocesso democrático depende fortemente da importância que atribuem a instituições específicas e da sua própria conceção de democracia (Kaftan & Gessler, 2024). No chamado «constitucionalismo populista» (Hungria, Polónia, Turquia, Venezuela), as reformas invocam o povo e a participação como justificação, mas têm como fim concentrar poder e limitar a participação futura (Chambers, 2019).',
+          implications:
+            'Defender a democracia exige explicar de forma clara porque é que tribunais independentes, direitos das minorias e imprensa livre são parte essencial — e não obstáculos — do governo do povo.',
+          sources: [
+            { year: '2024', authors: 'Kaftan & Gessler', title: 'The Democracy I Like: Perceptions of Democracy and Opposition to Democratic Backsliding', journal: 'Government and Opposition', cases: 'Alemanha e Polónia' },
+            { year: '2019', authors: 'Chambers', title: 'Democracy and constitutional reform: Deliberative versus populist constitutionalism', journal: 'Philosophy and Social Criticism', cases: 'Hungria, Polónia, Turquia e Venezuela' }
+          ]
+        },
+        {
+          id: 20,
+          theme: 'Eleitores & Democracia',
+          keywords: ['Juventude', 'Direita Radical', 'Democracia'],
+          concepts: ['YOUTH', 'RADICAL_RIGHT', 'DEMOCRACY_SUPPORT', 'EROSION'],
+          aliases: [
+            'juventudes da direita radical democracia',
+            'jovens lideres afd fpo',
+            'visao da democracia nas juventudes populistas',
+            'futuro da direita radical'
+          ],
+          question: 'O que pensam os jovens líderes da direita radical sobre a democracia?',
+          simpleAnswer:
+            'Combinam apoio verbal a princípios abstratos (como liberdades individuais e Estado de Direito) com um forte ceticismo face às instituições democráticas reais e aos seus mecanismos de controlo. Na prática, tendem a desafiar princípios liberais quando estes colidem com a sua visão identitária e maioritária.',
+          rationale:
+            'Compreender o que pensam as novas gerações de dirigentes da direita radical ajuda a antecipar como estes partidos poderão evoluir — e governar — nas próximas décadas.',
+          results:
+            'O estudo das juventudes partidárias do FPÖ (Áustria) e da AfD (Alemanha) mostra que os jovens líderes expressam respeito por princípios democráticos abstratos, mas manifestam profunda desconfiança face às instituições liberais concretas e desafiam o pluralismo quando este limita a soberania maioritária (Anter, Backes, Heinisch, Kailitz & Wegscheider, 2025).',
+          implications:
+            'A renovação geracional na direita radical não aponta para uma moderação automática face aos princípios liberais: a tensão com os contrapesos institucionais mantém-se central.',
+          sources: [
+            { year: '2025', authors: 'Anter, Backes, Heinisch, Kailitz & Wegscheider', title: 'Challenging Liberal Principles: Understanding of Democracy among Populist Radical Right Youth Leaders', journal: 'German Politics', cases: 'Juventudes do FPÖ (Áustria) e da AfD (Alemanha)' }
+          ]
+        }
+      ];
+
+      const THEMES = [
+        'Todas',
+        'Direita Radical & Mainstream',
+        'Populismo no Poder',
+        'Eleitores & Democracia',
+        'Referendos & Reformas',
+        'Esquerda vs. Direita'
+      ];
+
+      /* =========================================================
+         2. SMART CLIENT-SIDE SEMANTIC & SYNONYM ENGINE
+         ========================================================= */
+      const STOPWORDS = new Set([
+        'o', 'a', 'os', 'as', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas',
+        'um', 'uma', 'uns', 'umas', 'que', 'e', 'ou', 'para', 'por', 'com', 'sem', 'se',
+        'ao', 'aos', 'como', 'quando', 'onde', 'porque', 'qual', 'quais', 'sobre', 'entre',
+        'mais', 'muito', 'muita', 'sao', 'ser', 'esta', 'estao', 'tem', 'ter', 'faz', 'fazem',
+        'acontece', 'acontecem', 'the', 'is', 'are', 'of', 'to', 'in', 'what', 'why', 'how',
+        'do', 'does', 'if', 'its', 'their', 'they', 'them', 'with', 'about', 'for', 'and', 'or'
+      ]);
+
+      const CONCEPT_DICTIONARY = {
+        MAINSTREAM: [
+          'mainstream', 'tradicional', 'tradicionais', 'estabelecido', 'estabelecidos', 'centro',
+          'moderado', 'moderados', 'sistema', 'partido classico', 'ps', 'psd', 'socialistas', 'conservadores'
+        ],
+        RADICAL_RIGHT: [
+          'direita radical', 'extrema direita', 'extrema-direita', 'radical right', 'far right',
+          'ultradireita', 'prr', 'rrp', 'chega', 'afd', 'fpo', 'svp', 'le pen', 'vox', 'meloni', 'lega',
+          'nativista', 'nativismo'
+        ],
+        POPULISM: [
+          'populismo', 'populista', 'populistas', 'anti-sistema', 'antissistema', 'antielite',
+          'anti-elite', 'elite', 'elites', 'povo'
+        ],
+        IMMIGRATION: [
+          'imigracao', 'imigrante', 'imigrantes', 'migracao', 'estrangeiro', 'estrangeiros',
+          'fronteira', 'fronteiras', 'multiculturalismo', 'refugiados', 'islao', 'islam'
+        ],
+        ACCOMMODATION: [
+          'imitar', 'imitacao', 'copiar', 'adotar', 'acomodar', 'acomodacao', 'accommodate',
+          'accommodation', 'endurecer', 'travar', 'conter', 'roubar votos', 'cooptacao',
+          'estrategia', 'estrategias', 'reagir', 'reacao', 'resposta', 'agenda'
+        ],
+        GROWTH: [
+          'crescer', 'crescimento', 'subir', 'subida', 'aumentar', 'aumento', 'peso eleitoral',
+          'sucesso', 'ganho', 'ganhar', 'votos', 'causa', 'causas', 'razao', 'razoes', 'motivo',
+          'motivos', 'explicar', 'explicacao', 'increasing', 'weight'
+        ],
+        POWER: [
+          'poder', 'governo', 'governar', 'governacao', 'executivo', 'coligacao', 'coligacoes',
+          'ministro', 'office', 'incumbency', 'mandato'
+        ],
+        EROSION: [
+          'erosao', 'destruir', 'perigo', 'ameaca', 'retrocesso', 'backsliding', 'autoritarismo',
+          'autoritario', 'iliberal', 'tribunal', 'tribunais', 'juizes', 'constituicao',
+          'inconstitucional', 'estado de direito', 'checks and balances', 'democracia liberal'
+        ],
+        PARLIAMENT: [
+          'parlamento', 'deputados', 'legislar', 'lei', 'leis', 'legislativo', 'assembleia', 'fiscalizacao'
+        ],
+        COST_PROMISES: [
+          'promessa', 'promessas', 'cumprir', 'programa', 'desgaste', 'custo', 'falhar',
+          'fracasso', 'oposicao', 'comportamento', 'moderar', 'moderacao'
+        ],
+        LOCAL: [
+          'local', 'autarquia', 'autarquias', 'municipio', 'municipios', 'camara', 'camaras',
+          'cidade', 'presidente de camara', 'subnacional'
+        ],
+        LEFT_RIGHT: [
+          'esquerda', 'direita', 'left', 'right', 'diferenca', 'diferencas', 'iguais', 'igual',
+          'parecido', 'parecidos', 'ideologia', 'syriza', 'podemos', 'pvv', 'sp'
+        ],
+        DEMOCRACY_SUPPORT: [
+          'democracia', 'democratico', 'apoio', 'contra', 'rejeitar', 'valor', 'valores',
+          'principios', 'pluralismo', 'minorias', 'maioria'
+        ],
+        SATISFACTION: [
+          'satisfacao', 'insatisfacao', 'insatisfeito', 'insatisfeitos', 'descontentamento',
+          'frustracao', 'odio', 'polarizacao', 'perder', 'perdedores', 'vencedores'
+        ],
+        GENDER: [
+          'mulher', 'mulheres', 'homem', 'homens', 'genero', 'gender', 'feminino', 'masculino'
+        ],
+        CLIMATE: [
+          'clima', 'climatico', 'climaticas', 'ambiente', 'ambiental', 'ecologia',
+          'aquecimento', 'ciencia', 'hoax', 'verdes'
+        ],
+        VOTERS: [
+          'eleitor', 'eleitores', 'votante', 'votantes', 'quem vota', 'perfil', 'militante',
+          'militantes', 'membro', 'membros', 'mobilizar', 'abstencao', 'interesse',
+          'participacao', 'classe', 'rendimento', 'pobre', 'pobres', 'economia', 'economico', 'globalizacao'
+        ],
+        REFERENDUM: [
+          'referendo', 'referendos', 'democracia direta', 'voto direto', 'plebiscito', 'consulta', 'cidadania'
+        ],
+        PARTICIPATION: [
+          'assembleia', 'assembleias', 'cidadaos', 'deliberacao', 'deliberativa',
+          'orcamento participativo', 'inovacao', 'inovacoes'
+        ],
+        REFORM: [
+          'reforma', 'reformas', 'mudar', 'mudanca', 'inercia', 'resistencia', 'instituicoes',
+          'sistema eleitoral', 'proporcional'
+        ],
+        PARTIES_DISTRUST: [
+          'desconfianca', 'confianca', 'detestar', 'detestam', 'odiar', 'gostar', 'necessario',
+          'necessarios', 'paradoxo', 'virtude'
+        ],
+        TECHNOCRATS: [
+          'tecnocrata', 'tecnocratas', 'especialista', 'especialistas', 'perito', 'peritos',
+          'governo tecnico', 'delegar'
+        ],
+        YOUTH: [
+          'jovem', 'jovens', 'juventude', 'juventudes', 'lideres', 'nova geracao'
+        ]
+      };
+
+      function normalize(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function stemToken(word) {
+        if (word.length <= 3) return word;
+        return word
+          .replace(/(mente|coes|cao|oes|ing)$/, '')
+          .replace(/(es|ed|ao|s)$/, '');
+      }
+
+      function tokenize(str) {
+        return normalize(str)
+          .split(/[\s-]+/)
+          .filter(t => t.length >= 2 && !STOPWORDS.has(t));
+      }
+
+      // Pre-compute normalized search fields for each question
+      const INDEXED_QUESTIONS = QUESTIONS.map(q => {
+        const normQuestion = normalize(q.question);
+        const normAliases = q.aliases.map(normalize);
+        const normKeywords = q.keywords.map(normalize);
+        const normSources = normalize(q.sources.map(s => `${s.year} ${s.authors} ${s.title} ${s.journal} ${s.cases}`).join(' '));
+        const normBody = normalize(`${q.simpleAnswer} ${q.rationale} ${q.results} ${q.implications}`);
+        const allTokens = Array.from(new Set([
+          ...tokenize(normQuestion),
+          ...normAliases.flatMap(tokenize),
+          ...normKeywords.flatMap(tokenize),
+          ...tokenize(normSources)
+        ]));
+        const allStems = new Set(allTokens.map(stemToken));
+        return {
+          q,
+          normQuestion,
+          normAliases,
+          normKeywords,
+          normSources,
+          normBody,
+          allTokens,
+          allStems
+        };
+      });
+
+      function extractConcepts(normQuery, queryTokens) {
+        const matched = new Set();
+        const queryStems = queryTokens.map(stemToken);
+
+        for (const [concept, terms] of Object.entries(CONCEPT_DICTIONARY)) {
+          for (const rawTerm of terms) {
+            const term = normalize(rawTerm);
+            // Multi-word phrase check
+            if (term.includes(' ')) {
+              if (normQuery.includes(term)) {
+                matched.add(concept);
+                break;
+              }
+            } else {
+              // Exact, stem, or prefix match (prefix >= 4 chars for live typing)
+              const termStem = stemToken(term);
+              const hit = queryTokens.some((tok, idx) =>
+                tok === term ||
+                queryStems[idx] === termStem ||
+                (tok.length >= 4 && term.startsWith(tok)) ||
+                (term.length >= 4 && tok.startsWith(term))
+              );
+              if (hit) {
+                matched.add(concept);
+                break;
+              }
+            }
+          }
+        }
+        return matched;
+      }
+
+      function searchQuestions(rawQuery) {
+        const normQuery = normalize(rawQuery);
+        if (!normQuery || normQuery.length < 2) return [];
+
+        const queryTokens = tokenize(normQuery);
+        const queryStems = queryTokens.map(stemToken);
+        const userConcepts = extractConcepts(normQuery, queryTokens);
+
+        const scored = [];
+
+        for (const entry of INDEXED_QUESTIONS) {
+          let score = 0;
+
+          // 1. Direct exact / substring match on question or alias
+          if (entry.normQuestion === normQuery) {
+            score += 120;
+          } else if (entry.normQuestion.includes(normQuery) && normQuery.length >= 4) {
+            score += 36;
+          }
+
+          for (const alias of entry.normAliases) {
+            if (alias === normQuery) score += 80;
+            else if (alias.includes(normQuery) && normQuery.length >= 4) score += 28;
+          }
+
+          // 2. Concept matching (core semantic layer)
+          let conceptHits = 0;
+          for (const c of userConcepts) {
+            if (entry.q.concepts.includes(c)) {
+              score += 14;
+              conceptHits++;
+            }
+          }
+          if (conceptHits >= 2) {
+            score += 18 + (conceptHits - 2) * 8;
+          }
+
+          // 3. Token, stem & prefix overlap
+          let tokenHits = 0;
+          for (let i = 0; i < queryTokens.length; i++) {
+            const tok = queryTokens[i];
+            const stem = queryStems[i];
+
+            if (entry.normQuestion.includes(tok)) {
+              score += 9;
+              tokenHits++;
+            } else if (entry.normKeywords.some(k => k.includes(tok))) {
+              score += 8;
+              tokenHits++;
+            } else if (entry.normAliases.some(a => a.includes(tok))) {
+              score += 7;
+              tokenHits++;
+            } else if (entry.normSources.includes(tok)) {
+              score += 6;
+              tokenHits++;
+            } else if (entry.allStems.has(stem)) {
+              score += 6;
+              tokenHits++;
+            } else if (tok.length >= 4 && entry.allTokens.some(t => t.startsWith(tok))) {
+              score += 5;
+              tokenHits++;
+            } else if (entry.normBody.includes(tok) && tok.length >= 4) {
+              score += 3;
+            }
+          }
+
+          // Coverage bonus when multiple query words match
+          if (queryTokens.length >= 2 && tokenHits >= 2) {
+            score += Math.round((tokenHits / queryTokens.length) * 14);
+          }
+
+          if (score >= 5) {
+            scored.push({ question: entry.q, score });
+          }
+        }
+
+        scored.sort((a, b) => b.score - a.score);
+        return scored;
+      }
+
+      /* =========================================================
+         3. UI STATE & DOM REFERENCES
+         ========================================================= */
+      const state = {
+        directoryOpen: false,
+        activeTheme: 'Todas',
+        acItems: [],
+        acIndex: -1
+      };
+
+      const searchForm = document.getElementById('searchForm');
+      const searchInput = document.getElementById('searchInput');
+      const searchContainer = document.getElementById('searchContainer');
+      const acDropdown = document.getElementById('autocompleteDropdown');
+      const acList = document.getElementById('autocompleteList');
+      const answerPanel = document.getElementById('answerPanel');
+      const toggleDirectoryBtn = document.getElementById('toggleDirectoryBtn');
+      const randomBtn = document.getElementById('randomBtn');
+      const directorySection = document.getElementById('directorySection');
+      const themePillsEl = document.getElementById('themePills');
+      const dirListEl = document.getElementById('dirList');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* =========================================================
+         4. AUTOCOMPLETE DROPDOWN LOGIC
+         ========================================================= */
+      function closeAutocomplete() {
+        acDropdown.classList.remove('open');
+        searchInput.setAttribute('aria-expanded', 'false');
+        state.acItems = [];
+        state.acIndex = -1;
+      }
+
+      function renderAutocomplete(query) {
+        if (!query || query.trim().length < 2) {
+          closeAutocomplete();
+          return;
+        }
+        const results = searchQuestions(query).slice(0, 5);
+        if (results.length === 0) {
+          closeAutocomplete();
+          return;
+        }
+        state.acItems = results.map(r => r.question);
+        state.acIndex = -1;
+
+        acList.innerHTML = state.acItems.map((q, idx) => `
+          <li class="ac-item" role="option" data-ac-idx="${idx}" data-id="${q.id}">
+            <span class="ac-item-title">${escapeHtml(q.question)}</span>
+            <span class="ac-item-tag">${escapeHtml(q.theme)}</span>
+          </li>
+        `).join('');
+
+        acDropdown.classList.add('open');
+        searchInput.setAttribute('aria-expanded', 'true');
+      }
+
+      function updateAcHighlight() {
+        const items = acList.querySelectorAll('.ac-item');
+        items.forEach((el, i) => {
+          el.classList.toggle('active', i === state.acIndex);
+        });
+      }
+
+      /* =========================================================
+         5. RENDER ANSWER PANEL
+         ========================================================= */
+      function getRelatedQuestions(currentQ) {
+        return QUESTIONS
+          .filter(q => q.id !== currentQ.id)
+          .map(q => {
+            let relScore = q.theme === currentQ.theme ? 3 : 0;
+            q.concepts.forEach(c => {
+              if (currentQ.concepts.includes(c)) relScore += 2;
+            });
+            return { q, relScore };
+          })
+          .sort((a, b) => b.relScore - a.relScore)
+          .slice(0, 3)
+          .map(item => item.q);
+      }
+
+      function showAnswer(questionObj, options = {}) {
+        const { userQuery = null, alternatives = [], scroll = true } = options;
+        closeAutocomplete();
+
+        const isNaturalLanguageBanner = Boolean(
+          userQuery && normalize(userQuery) !== normalize(questionObj.question)
+        );
+
+        let nlBannerHtml = '';
+        if (isNaturalLanguageBanner) {
+          const altHtml = alternatives.length > 0
+            ? `
+              <div class="nl-alt-row">
+                <span class="nl-alt-label">Outras perguntas relacionadas com a sua pesquisa:</span>
+                ${alternatives.map(alt => `
+                  <button type="button" class="alt-pill" data-open-id="${alt.id}">
+                    ${escapeHtml(alt.question)}
+                  </button>
+                `).join('')}
+              </div>
+            `
+            : '';
+
+          nlBannerHtml = `
+            <div class="nl-banner">
+              <div>A sua pergunta: <strong>«${escapeHtml(userQuery)}»</strong> &mdash; Resposta mais relevante encontrada na base de investigação:</div>
+              ${altHtml}
+            </div>
+          `;
+        }
+
+        const sourcesHtml = questionObj.sources.map(src => `
+          <li class="pub-item">
+            <span class="pub-year">${escapeHtml(src.year)}</span>
+            <div>
+              <div class="pub-title">${escapeHtml(src.title)}</div>
+              <div class="pub-meta">
+                <strong>${escapeHtml(src.authors)}</strong><span class="pub-dot">&middot;</span><em>${escapeHtml(src.journal)}</em>
+              </div>
+              <div class="pub-cases"><span>Casos:</span> ${escapeHtml(src.cases)}</div>
+            </div>
+          </li>
+        `).join('');
+
+        const kwHtml = questionObj.keywords.map(kw => `
+          <button type="button" class="kw-chip" data-quick="${escapeHtml(kw)}">#${escapeHtml(kw)}</button>
+        `).join('');
+
+        const relatedHtml = getRelatedQuestions(questionObj).map(rel => `
+          <button type="button" class="related-btn" data-open-id="${rel.id}">
+            <span>${escapeHtml(rel.question)}</span>
+            <span class="kb-prompt-arrow">&rarr;</span>
+          </button>
+        `).join('');
+
+        answerPanel.innerHTML = `
+          <div class="answer-topbar">
+            <span class="theme-badge">${escapeHtml(questionObj.theme)}</span>
+            <button type="button" class="close-btn" id="closeAnswerBtn">&times; Fechar</button>
+          </div>
+
+          ${nlBannerHtml}
+
+          <h2 class="answer-headline">${escapeHtml(questionObj.question)}</h2>
+
+          <div class="answer-short">
+            <div class="answer-label">A Resposta Curta</div>
+            <p>${escapeHtml(questionObj.simpleAnswer)}</p>
+          </div>
+
+          <div class="insight-grid">
+            <div class="insight-box">
+              <h4>Objetivo &amp; Racional</h4>
+              <p>${escapeHtml(questionObj.rationale)}</p>
+            </div>
+            <div class="insight-box">
+              <h4>Principais Resultados</h4>
+              <p>${escapeHtml(questionObj.results)}</p>
+            </div>
+            <div class="insight-box">
+              <h4>Implicações Práticas</h4>
+              <p>${escapeHtml(questionObj.implications)}</p>
+            </div>
+          </div>
+
+          <div class="sources-block">
+            <div class="answer-label">Fontes, Autores e Casos Estudados</div>
+            <ul class="pub-list">${sourcesHtml}</ul>
+          </div>
+
+          <div class="answer-footer">
+            <div class="kw-row">
+              <span class="nl-alt-label">Palavras-chave:</span>
+              ${kwHtml}
+            </div>
+            <div>
+              <div class="answer-label" style="margin-bottom: 0.6rem;">Continuar a Explorar</div>
+              <div class="related-grid">${relatedHtml}</div>
+            </div>
+          </div>
+        `;
+
+        answerPanel.classList.add('visible');
+
+        if (scroll) {
+          answerPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function showEmptyState(rawQuery) {
+        closeAutocomplete();
+        const suggestions = [QUESTIONS[0], QUESTIONS[1], QUESTIONS[4], QUESTIONS[9]];
+        answerPanel.innerHTML = `
+          <div class="answer-topbar">
+            <span class="theme-badge">Sem correspondência direta</span>
+            <button type="button" class="close-btn" id="closeAnswerBtn">&times; Fechar</button>
+          </div>
+          <div class="empty-state">
+            <h3>Não encontrámos um estudo para «${escapeHtml(rawQuery)}»</h3>
+            <p>
+              Esta base reúne investigação revista por pares em ciência política sobre <strong>direita radical, partidos tradicionais, populismo no poder, democracia, eleitores e referendos</strong>.
+              Experimente pesquisar um destes temas ou escolher uma pergunta sugerida abaixo:
+            </p>
+            <div class="related-grid">
+              ${suggestions.map(s => `
+                <button type="button" class="related-btn" data-open-id="${s.id}">
+                  <span>${escapeHtml(s.question)}</span>
+                  <span class="kb-prompt-arrow">&rarr;</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        answerPanel.classList.add('visible');
+        answerPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* =========================================================
+         6. COLLAPSIBLE DIRECTORY RENDERING
+         ========================================================= */
+      function renderDirectory() {
+        themePillsEl.innerHTML = THEMES.map(theme => {
+          const count = theme === 'Todas'
+            ? QUESTIONS.length
+            : QUESTIONS.filter(q => q.theme === theme).length;
+          const isActive = state.activeTheme === theme;
+          return `
+            <button type="button" class="theme-pill ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-theme="${escapeHtml(theme)}">
+              ${escapeHtml(theme)} (${count})
+            </button>
+          `;
+        }).join('');
+
+        const filtered = state.activeTheme === 'Todas'
+          ? QUESTIONS
+          : QUESTIONS.filter(q => q.theme === state.activeTheme);
+
+        dirListEl.innerHTML = filtered.map(q => `
+          <li class="dir-item" data-open-id="${q.id}" tabindex="0">
+            <div class="dir-item-main">
+              <div class="dir-item-meta">
+                <span class="dir-item-theme">${escapeHtml(q.theme)}</span>
+                <span>&middot;</span>
+                <span>${q.sources.length} ${q.sources.length === 1 ? 'estudo' : 'estudos'}</span>
+              </div>
+              <div class="dir-item-q">${escapeHtml(q.question)}</div>
+              <div class="dir-item-teaser">${escapeHtml(q.simpleAnswer)}</div>
+            </div>
+            <span class="dir-item-cta">Ler resposta &rarr;</span>
+          </li>
+        `).join('');
+      }
+
+      /* =========================================================
+         7. EVENT HANDLERS
+         ========================================================= */
+      // Live suggestions as the user types
+      searchInput.addEventListener('input', function () {
+        renderAutocomplete(this.value);
+      });
+
+      // Keyboard navigation in autocomplete
+      searchInput.addEventListener('keydown', function (e) {
+        if (!acDropdown.classList.contains('open')) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.acIndex = (state.acIndex + 1) % state.acItems.length;
+          updateAcHighlight();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.acIndex = (state.acIndex - 1 + state.acItems.length) % state.acItems.length;
+          updateAcHighlight();
+        } else if (e.key === 'Escape') {
+          closeAutocomplete();
+        } else if (e.key === 'Enter' && state.acIndex >= 0) {
+          e.preventDefault();
+          const chosen = state.acItems[state.acIndex];
+          if (chosen) {
+            searchInput.value = chosen.question;
+            showAnswer(chosen);
+          }
+        }
+      });
+
+      // Submit natural-language search
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const raw = searchInput.value.trim();
+        if (!raw) {
+          searchInput.focus();
+          return;
+        }
+        const results = searchQuestions(raw);
+        if (results.length === 0) {
+          showEmptyState(raw);
+          return;
+        }
+        const top = results[0].question;
+        const alternatives = results.slice(1, 3).map(r => r.question);
+        showAnswer(top, { userQuery: raw, alternatives });
+      });
+
+      // Click on autocomplete item
+      acList.addEventListener('click', function (e) {
+        const li = e.target.closest('.ac-item');
+        if (!li) return;
+        const id = Number(li.getAttribute('data-id'));
+        const q = QUESTIONS.find(item => item.id === id);
+        if (q) {
+          searchInput.value = q.question;
+          showAnswer(q);
+        }
+      });
+
+      // Close autocomplete when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!searchContainer.contains(e.target)) {
+          closeAutocomplete();
+        }
+      });
+
+      // Delegated clicks: open question, quick keyword, close answer
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('#closeAnswerBtn')) {
+          answerPanel.classList.remove('visible');
+          return;
+        }
+
+        const quickBtn = e.target.closest('[data-quick]');
+        if (quickBtn) {
+          const term = quickBtn.getAttribute('data-quick');
+          searchInput.value = term;
+          const results = searchQuestions(term);
+          if (results.length > 0) {
+            showAnswer(results[0].question, {
+              userQuery: term,
+              alternatives: results.slice(1, 3).map(r => r.question)
+            });
+          }
+          return;
+        }
+
+        const openEl = e.target.closest('[data-open-id]');
+        if (openEl) {
+          const id = Number(openEl.getAttribute('data-open-id'));
+          const q = QUESTIONS.find(item => item.id === id);
+          if (q) {
+            showAnswer(q);
+          }
+        }
+      });
+
+      // Keyboard Enter on directory items
+      dirListEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        const li = e.target.closest('[data-open-id]');
+        if (!li) return;
+        const id = Number(li.getAttribute('data-open-id'));
+        const q = QUESTIONS.find(item => item.id === id);
+        if (q) showAnswer(q);
+      });
+
+      // Toggle "Ver todas as perguntas (20)"
+      toggleDirectoryBtn.addEventListener('click', function () {
+        state.directoryOpen = !state.directoryOpen;
+        directorySection.classList.toggle('open', state.directoryOpen);
+        this.setAttribute('aria-expanded', String(state.directoryOpen));
+        this.textContent = state.directoryOpen
+          ? 'Ocultar todas as perguntas'
+          : `Ver todas as perguntas (${QUESTIONS.length})`;
+
+        if (state.directoryOpen) {
+          renderDirectory();
+          directorySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Filter directory by theme
+      themePillsEl.addEventListener('click', function (e) {
+        const pill = e.target.closest('[data-theme]');
+        if (!pill) return;
+        state.activeTheme = pill.getAttribute('data-theme');
+        renderDirectory();
+      });
+
+      // Random question button
+      randomBtn.addEventListener('click', function () {
+        const randomQ = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+        showAnswer(randomQ);
+      });
+
+      // Initial directory render (ready when toggled)
+      renderDirectory();
+    })();
+  </script>
+</body>
+</html>
